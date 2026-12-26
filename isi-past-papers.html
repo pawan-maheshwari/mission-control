@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ISI past papers</title>
-<meta name="claude:search" content="An index of Indian Statistical Institute B.Stat and B.Math admission test papers from 2017 to 2026, objective UGA and subjective UGB. Filter by year and paper type, open the official PDF for each paper and tick papers off as they are practised. A clean exam-archive layout with a year-by-year grid and a progress bar; also called a past papers bank or question paper archive.">
+<meta name="claude:search" content="An index of Indian Statistical Institute B.Stat and B.Math admission test papers from 2007 to 2026, objective UGA and subjective UGB. Filter by year and paper type, open the official PDF for each paper and tick papers off as they are practised. A clean exam-archive layout with a year-by-year grid and a progress bar; also called a past papers bank or question paper archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
 <body>
 <header class="band top"><div class="wrap">
 <h1>ISI B.Stat and B.Math past papers</h1>
-<p class="lead">Ten years, 2017 to 2026. UGA is the objective paper and UGB is the subjective paper. Links open ISI's own PDFs, except the 2025 objective and 2026 subjective papers, which ISI has not posted.</p>
+<p class="lead">Twenty years, 2007 to 2026. UGA is the objective paper and UGB is the subjective paper. 2017 to 2024 link to ISI's own PDFs; 2007 to 2016, the 2025 objective and the 2026 subjective papers link to unofficial copies.</p>
 <div class="prog"><span class="big" id="cnt">0 of 18</span><div class="bar" aria-hidden="true"><i id="fill"></i></div><span class="meta">official papers practised on this device</span></div>
 </div></header>
 
@@ -73,6 +73,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
 <footer class="band foot"><div class="wrap">
 <h2>About this set</h2>
 <ul>
+<li>ISI does not post papers before 2017 on its admissions site. 2007 to 2016 link to Cheenta's copies. Before 2012 the subjective paper had 10 problems, and these are the B.Stat papers (B.Math had its own subjective paper).</li>
 <li>ISI has not posted the 2025 objective paper or the 2026 subjective paper. Those two link to unofficial copies (Cheenta for 2025, an independent author's solutions for 2026).</li>
 <li>ISI's file named UGB 2026 actually holds the 2025 subjective paper, so it is listed under 2025.</li>
 <li>Answer keys: ISI published one only for 2026, as a combined key for all its objective tests. Find the UGA column in it.</li>
@@ -105,7 +106,27 @@ const P=[
 [2018,"UGA",30,5,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2018.pdf"],
 [2018,"UGB",8,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2018.pdf"],
 [2017,"UGA",30,0,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2017.pdf"],
-[2017,"UGB",8,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2017.pdf"]
+[2017,"UGB",8,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2017.pdf"],
+[2016,"UGA",30,0,"https://cheenta.com/isi-b-stat-b-math-paper-2016-objective-problems-solutions/","","Not on ISI's site. Cheenta's copy, not official",1],
+[2016,"UGB",8,0,"https://cheenta.com/isi-entrance-paper-2016/","","Not on ISI's site. Cheenta's copy, not official",1],
+[2015,"UGA",30,0,"https://cheenta.com/?p=84298","","Not on ISI's site. Cheenta's copy, not official",1],
+[2015,"UGB",8,0,"https://cheenta.com/isi-entrance-paper-2015/","","Not on ISI's site. Cheenta's copy, not official",1],
+[2014,"UGA",30,0,"https://cheenta.com/?p=84980","","Not on ISI's site. Cheenta's copy, not official",1],
+[2014,"UGB",8,0,"https://cheenta.com/isi-entrance-paper-2014/","","Not on ISI's site. Cheenta's copy, not official",1],
+[2013,"UGA",30,0,"https://cheenta.com/isi-b-stat-2013-objective-paper-problems-solutions/","","Not on ISI's site. Cheenta's copy, not official",1],
+[2013,"UGB",8,0,"https://cheenta.com/isi-entrance-paper-2013/","","Not on ISI's site. Cheenta's copy, not official",1],
+[2012,"UGA",30,0,"https://cheenta.com/isi-entrance-paper-2012/","","Not on ISI's site. Cheenta's copy, not official. Objective and subjective are on one page",1],
+[2012,"UGB",8,0,"https://cheenta.com/isi-entrance-paper-2012/","","Not on ISI's site. Cheenta's copy, not official. Objective and subjective are on one page",1],
+[2011,"UGA",30,0,"https://cheenta.com/isi-b-stat-2011-objective-paper-problems-solutions/","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1],
+[2011,"UGB",10,0,"https://cheenta.com/?p=1988","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1],
+[2010,"UGA",30,0,"https://cheenta.com/isi-b-stat-2010-objective-paper-problems-solutions/","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1],
+[2010,"UGB",10,0,"https://cheenta.com/isi-entrance-paper-2010-bstat-subjective/","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1],
+[2009,"UGA",30,0,"https://cheenta.com/isi-b-stat-2009-objective-paper-problems-solutions/","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1],
+[2009,"UGB",10,0,"https://cheenta.com/isi-entrance-paper-2009-bstat-subjective/","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1],
+[2008,"UGA",30,0,"https://cheenta.com/isi-b-stat-2008-objective-paper-problems-solutions/","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1],
+[2008,"UGB",10,0,"https://cheenta.com/isi-entrance-paper-2008-bstat-subjective/","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1],
+[2007,"UGA",30,0,"https://cheenta.com/isi-b-stat-2007-objective-paper-problems-solutions/","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1],
+[2007,"UGB",10,0,"https://cheenta.com/isi-entrance-paper-2007-bstat-subjective/","","Not on ISI's site. Cheenta's copy, not official. B.Stat paper (B.Math had its own subjective paper then)",1]
 ];
 const KEY="isi-papers-done";
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
