@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISI past papers</title>
+<meta name="claude:search" content="An index of Indian Statistical Institute B.Stat and B.Math admission test papers from 2017 to 2026, objective UGA and subjective UGB. Filter by year and paper type, open the official PDF for each paper and tick papers off as they are practised. A clean exam-archive layout with a year-by-year grid and a progress bar; also called a past papers bank or question paper archive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);--mute:light-dark(#5b5f6b,#a3a6b8);--line:light-dark(#e3e4ea,#262838);--acc:light-dark(#1d2bd8,#8b93ff);--soft:light-dark(#eef0ff,#181b33);--card:light-dark(#fafafc,#141625);--warn:light-dark(#9a4b00,#ffb766)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Spectral,Georgia,serif;margin:0 0 10px}
+h2{font:600 26px/1.15 Spectral,Georgia,serif;margin:0 0 12px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{color:var(--mute);font-size:17px}
+a{color:var(--acc)}
+.top{background:var(--soft)}
+.prog{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:12px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.big{font:600 28px/1 Spectral,Georgia,serif}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.ctrl button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:16px}
+.yr{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px}
+.yr h3{font:600 30px/1 Spectral,Georgia,serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.yr h3 small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.pp{border-top:1px solid var(--line);padding:10px 0 4px}
+.pp:first-of-type{border-top:0}
+.pp b{display:block;font-weight:600}
+.meta{font-size:14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px}
+.row a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.row a:hover{text-decoration:underline}
+label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.note{font-size:14px;color:var(--warn);margin-top:2px}
+.miss{border-style:dashed}
+.done b{text-decoration:line-through;text-decoration-color:var(--acc)}
+.foot{border-top:1px solid var(--line)}
+.foot li{margin-bottom:6px}
+.empty{color:var(--mute);margin-top:16px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>ISI B.Stat and B.Math past papers</h1>
+<p class="lead">Ten years, 2017 to 2026. UGA is the objective paper and UGB is the subjective paper. Links open ISI's own PDFs, except the 2025 objective and 2026 subjective papers, which ISI has not posted.</p>
+<div class="prog"><span class="big" id="cnt">0 of 18</span><div class="bar" aria-hidden="true"><i id="fill"></i></div><span class="meta">official papers practised on this device</span></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="ctrl" id="types" role="group" aria-label="Paper type">
+<button id="t-all" data-t="all" aria-pressed="true">All papers</button>
+<button id="t-uga" data-t="UGA" aria-pressed="false">Objective (UGA)</button>
+<button id="t-ugb" data-t="UGB" aria-pressed="false">Subjective (UGB)</button>
+<button id="t-todo" data-t="todo" aria-pressed="false">Not done yet</button>
+</div>
+<div class="ctrl" id="years" role="group" aria-label="Year"></div>
+<div class="grid" id="grid"></div>
+<p class="empty" id="none" hidden>Nothing left here. Every paper in this filter is ticked off.</p>
+</div></main>
+
+<footer class="band foot"><div class="wrap">
+<h2>About this set</h2>
+<ul>
+<li>ISI has not posted the 2025 objective paper or the 2026 subjective paper. Those two link to unofficial copies (Cheenta for 2025, an independent author's solutions for 2026).</li>
+<li>ISI's file named UGB 2026 actually holds the 2025 subjective paper, so it is listed under 2025.</li>
+<li>Answer keys: ISI published one only for 2026, as a combined key for all its objective tests. Find the UGA column in it.</li>
+<li>ISI's 2026 objective file is titled Sample Question Paper and uses a new pattern of 20 single-answer and 10 multiple-answer questions. It may be a sample rather than the exam paper itself.</li>
+<li>Extra practice: <a href="https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2016.pdf">ISI's sample question booklet</a> has 103 objective and 48 subjective questions plus a model paper of each kind.</li>
+<li>Syllabus: <a href="https://admission.isical.ac.in/Syllabus/BStat-BMath-Syllabus-UGA-UGB-2026.pdf">ISI's UGA and UGB syllabus (2026)</a>.</li>
+</ul>
+<p class="meta">Question and page counts, and which year each file holds, were checked against each paper's text on 26 Dec 2026. Ticks are kept in this browser only.</p>
+</div></footer>
+
+<script>
+{
+const P=[
+[2026,"UGA",30,0,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2026.pdf","https://admission.isical.ac.in/Documents/IsiAdmission2026/MCQ-Final-Answer-Key-All-2026.pdf","ISI titles this file Sample Question Paper (new pattern: 20 single-answer and 10 multiple-answer questions). It may be a sample rather than the exam paper"],
+[2026,"UGB",8,23,"https://satisfiedmagma.github.io/isi_solutions/UGB_2026/UGB_2026.pdf","","Not posted by ISI. Unofficial copy with worked solutions by an independent author (Problem 8 solution missing)",1],
+[2025,"UGA",30,0,"https://cheenta.com/isi-bstat-bmath-uga-2025-problem-and-solution/","","Not posted by ISI. Cheenta's copy with answer key, not official",1],
+[2025,"UGB",8,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2026.pdf","","ISI's file is named 2026, but it holds the 2025 paper"],
+[2024,"UGA",30,7,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2024.pdf"],
+[2024,"UGB",8,3,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2024.pdf"],
+[2023,"UGA",30,10,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2023.pdf"],
+[2023,"UGB",8,3,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2023.pdf"],
+[2022,"UGA",30,8,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2022.pdf"],
+[2022,"UGB",9,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2022.pdf"],
+[2021,"UGA",30,7,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2021.pdf"],
+[2021,"UGB",8,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2021.pdf"],
+[2020,"UGA",30,7,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2020.pdf"],
+[2020,"UGB",8,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2020.pdf"],
+[2019,"UGA",30,8,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2019.pdf"],
+[2019,"UGB",8,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2019.pdf"],
+[2018,"UGA",30,5,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2018.pdf"],
+[2018,"UGB",8,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2018.pdf"],
+[2017,"UGA",30,0,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGA-2017.pdf"],
+[2017,"UGB",8,2,"https://admission.isical.ac.in/PreviousQuestion/BStat-BMath-UGB-2017.pdf"]
+];
+const KEY="isi-papers-done";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let type="all",year="all";
+const years=[...new Set(P.map(p=>p[0]))];
+const $=i=>document.getElementById(i);
+$("years").innerHTML=['<button id="y-all" data-y="all" aria-pressed="true">All years</button>'].concat(years.map(y=>`<button id="y-${y}" data-y="${y}" aria-pressed="false">${y}</button>`)).join("");
+const id=p=>p[0]+"-"+p[1];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+function paper(p){
+  const [y,t,q,pg,url,key,note,third]=p,k=id(p),d=!!done[k];
+  const kind=t==="UGA"?"Objective (UGA)":"Subjective (UGB)";
+  const meta=`${q} questions`+(pg?` · ${pg} pages`:"");
+  return `<div class="pp${d?" done":""}"><b>${kind}</b><div class="meta">${meta}</div>`+
+   (note?`<div class="note">${note}</div>`:"")+
+   `<div class="row"><a href="${url}" target="_blank" rel="noopener">${third?"Open unofficial copy":"Open PDF"}</a>`+
+   (key?`<a href="${key}" target="_blank" rel="noopener">Answer key</a>`:"")+
+   `<label><input type="checkbox" id="c-${k}" data-k="${k}"${d?" checked":""}> Done</label></div></div>`;
+}
+function draw(){
+  const show=years.filter(y=>year==="all"||String(y)===year).map(y=>{
+    const ps=P.filter(p=>p[0]===y&&(type==="all"||type==="todo"||p[1]===type)&&(type!=="todo"||!done[id(p)]));
+    if(!ps.length)return"";
+    const t3=ps.filter(p=>p[7]).length,miss=t3>0,lab=!t3?"ISI official":t3===ps.length?"third-party copy":"part third-party";
+    return `<section class="yr${miss?" miss":""}"><h3>${y}<small>${lab}</small></h3>${ps.map(paper).join("")}</section>`;
+  }).join("");
+  $("grid").innerHTML=show;$("none").hidden=!!show;
+  const off=P.filter(p=>!p[7]),n=off.filter(p=>done[id(p)]).length;
+  $("cnt").textContent=`${n} of ${off.length}`;$("fill").style.width=(100*n/off.length)+"%";
+}
+function press(group,attr,val){for(const b of $(group).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset[attr]===val))}
+$("types").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;type=b.dataset.t;press("types","t",type);draw()});
+$("years").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;year=b.dataset.y;press("years","y",year);draw()});
+$("grid").addEventListener("change",e=>{const c=e.target;if(!c.dataset.k)return;if(c.checked)done[c.dataset.k]=1;else delete done[c.dataset.k];save();draw()});
+draw();
+}
+</script>
+</body>
+</html>
