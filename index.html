@@ -28,6 +28,7 @@
   --quill:#4FC7B5;      /* Curve & Ledger */
   --azure:#6C9BFF;      /* Mission France */
   --orchid:#C08CFF;     /* Mission Home Ground */
+  --sun:#F2D06B;        /* ISI Paper Predictor */
   --mint:#7FB77E;       /* done */
   --disp:'Zilla Slab',Georgia,serif;
   --body:'IBM Plex Sans',system-ui,sans-serif;
@@ -131,18 +132,21 @@ button{font-family:inherit;cursor:pointer}
 }
 .card:hover{background:var(--slate-2);transform:translateY(-2px)}
 .card.isi:hover{border-color:var(--brass)}
+.card.pred:hover{border-color:var(--sun)}
 .card.iimb:hover{border-color:var(--marker)}
 .card.econ:hover{border-color:var(--quill)}
 .card.fr:hover{border-color:var(--azure)}
 .card.gc:hover{border-color:var(--orchid)}
 .card .stripe{position:absolute;left:0;top:0;bottom:0;width:4px}
 .card.isi .stripe{background:var(--brass)}
+.card.pred .stripe{background:var(--sun)}
 .card.iimb .stripe{background:var(--marker)}
 .card.econ .stripe{background:var(--quill)}
 .card.fr .stripe{background:var(--azure)}
 .card.gc .stripe{background:var(--orchid)}
 .card .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
 .card.isi .kicker{color:var(--brass)}
+.card.pred .kicker{color:var(--sun)}
 .card.iimb .kicker{color:var(--marker)}
 .card.econ .kicker{color:var(--quill)}
 .card.fr .kicker{color:var(--azure)}
@@ -152,6 +156,7 @@ button{font-family:inherit;cursor:pointer}
 .clock{display:flex;align-items:baseline;gap:9px;margin:16px 0 4px;font-family:var(--mono)}
 .clock .n{font-size:38px;font-weight:600;line-height:1}
 .card.isi .clock .n{color:var(--brass)}
+.card.pred .clock .n{color:var(--sun)}
 .card.iimb .clock .n{color:var(--marker)}
 .card.econ .clock .n{color:var(--quill)}
 .card.fr .clock .n{color:var(--azure)}
@@ -169,6 +174,7 @@ button{font-family:inherit;cursor:pointer}
   transition:background .16s,color .16s,border-color .16s;
 }
 .card.isi .enter:hover{background:var(--brass);color:var(--night);border-color:var(--brass)}
+.card.pred .enter:hover{background:var(--sun);color:var(--night);border-color:var(--sun)}
 .card.iimb .enter:hover{background:var(--marker);color:var(--night);border-color:var(--marker)}
 .card.econ .enter:hover{background:var(--quill);color:var(--night);border-color:var(--quill)}
 .card.fr .enter:hover{background:var(--azure);color:var(--night);border-color:var(--azure)}
@@ -205,6 +211,7 @@ footer a:hover{text-decoration:underline}
 .cbtn .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .cbtn.on{color:var(--night);font-weight:600}
 .cbtn.on.isi{background:var(--brass);border-color:var(--brass)}
+.cbtn.on.pred{background:var(--sun);border-color:var(--sun)}
 .cbtn.on.iimb{background:var(--marker);border-color:var(--marker)}
 .cbtn.on.econ{background:var(--quill);border-color:var(--quill)}
 .cbtn.on.fr{background:var(--azure);border-color:var(--azure)}
@@ -239,7 +246,7 @@ footer a:hover{text-decoration:underline}
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow">Four routes · five missions · one preparation</div>
+    <div class="eyebrow">Four routes · six missions · one preparation</div>
     <h1>Five doors.<br><span class="b">One</span> <span class="m">brain</span>.</h1>
     <p>Everything Bhavin is building toward sits on one rail: the IIM Bangalore UG-AT in December 2027 — one test, two majors to choose between — and the ISI Admission Test the following May. A fourth route runs in parallel: the French public universities, whose Fall 2028 intake opens its portals in October 2027 — and a fifth closer to home: UK and Australian universities now teaching their own degrees from campuses in Bengaluru, Mumbai and Gurugram. The mathematics underneath all of it is largely the same. Pick a door; your progress in each is saved on this device.</p>
   </section>
@@ -281,6 +288,21 @@ footer a:hover{text-decoration:underline}
         <div class="stat"><div class="v" id="isiMocks">—</div><div class="l">Mocks taken</div></div>
       </div>
       <button class="enter" data-go="isi">Enter Mission ISI <span class="arw">→</span></button>
+    </article>
+
+    <article class="card pred">
+      <span class="stripe"></span>
+      <div class="kicker">Mission ISI · Paper Predictor</div>
+      <h3>ISI Paper Predictor</h3>
+      <p class="sub">Ten years of UGA and UGB papers by topic, a forecast for the next paper tested on unseen years, and a predicted mock paper. Links to the past-papers index.</p>
+      <div class="clock"><span class="n" id="cdPred">—</span><span class="u">days to the test</span></div>
+      <div class="when">Trained on 2017–2023 · tested on 2024–2025 · topic level</div>
+      <div class="stats" id="statsPred">
+        <div class="stat"><div class="v" id="prHit">87%</div><div class="l">Test hit rate</div></div>
+        <div class="stat"><div class="v" id="prChk">—</div><div class="l">Mock questions checked</div></div>
+        <div class="stat"><div class="v" id="prRight">—</div><div class="l">Mock right</div></div>
+      </div>
+      <button class="enter" data-go="pred">Enter Paper Predictor <span class="arw">→</span></button>
     </article>
 
     <article class="card iimb">
@@ -370,6 +392,7 @@ footer a:hover{text-decoration:underline}
   <div class="cbar">
     <button class="cbtn" id="backBtn">◀ <span class="lbl-long">Mission Control</span><span class="lbl-short" hidden>Hub</span></button>
     <button class="cbtn" data-go="isi" id="tabIsi"><span class="dot" style="background:var(--brass)"></span>ISI Coach</button>
+    <button class="cbtn" data-go="pred" id="tabPred"><span class="dot" style="background:var(--sun)"></span>Predictor</button>
     <button class="cbtn" data-go="iimb" id="tabIimb"><span class="dot" style="background:var(--marker)"></span>Mission 180</button>
     <button class="cbtn" data-go="econ" id="tabEcon"><span class="dot" style="background:var(--quill)"></span>Curve &amp; Ledger</button>
     <button class="cbtn" data-go="fr" id="tabFr"><span class="dot" style="background:var(--azure)"></span>France</button>
@@ -386,6 +409,7 @@ footer a:hover{text-decoration:underline}
 /* ---------------- the two missions ---------------- */
 var MISSIONS = {
   isi : { file:"isi-coach.html",            label:"ISI Coach",       exam:"2028-05-14T10:30:00+05:30", tab:"tabIsi",  cls:"isi"  },
+  pred: { file:"isi-predictor.html",        label:"Paper Predictor", exam:"2028-05-14T10:30:00+05:30", tab:"tabPred", cls:"pred" },
   iimb: { file:"mission-180-iimb-ds.html",  label:"Mission 180",     exam:"2027-12-11T09:00:00+05:30", tab:"tabIimb", cls:"iimb" },
   econ: { file:"curve-and-ledger.html",     label:"Curve & Ledger",  exam:"2027-12-11T09:00:00+05:30", tab:"tabEcon", cls:"econ" },
   fr  : { file:"france-track.html",         label:"Mission France",  exam:"2027-10-15T09:00:00+02:00", tab:"tabFr",   cls:"fr"   },
@@ -419,6 +443,16 @@ function pct(when, now){
   var a = RAIL_START.getTime(), b = RAIL_END.getTime();
   var t = (when instanceof Date ? when : new Date(when)).getTime();
   return Math.min(100, Math.max(0, ((t - a) / (b - a)) * 100));
+}
+function readPred(raw){
+  /* written by isi-predictor.html as the mock paper is checked */
+  var out = { hit:"87%", chk:"—", right:"—" };
+  try{
+    var s = JSON.parse(raw || "null"); if(!s) return out;
+    if(s.hit > 0) out.hit = Math.round(s.hit * 100) + "%";
+    if(s.checked > 0){ out.chk = s.checked + "/30"; out.right = String(s.right || 0); }
+  }catch(e){}
+  return out;
 }
 function readIsi(raw){
   var out = { topics:0, acc:"—", mocks:0 };
@@ -510,7 +544,7 @@ function readGC(raw){
 
 /* expose for the test harness */
 if (typeof module !== "undefined" && module.exports){
-  module.exports = { daysTo:daysTo, pct:pct, readIsi:readIsi, readM180:readM180, readCL:readCL, readFR:readFR, readGC:readGC, MISSIONS:MISSIONS };
+  module.exports = { daysTo:daysTo, pct:pct, readIsi:readIsi, readPred:readPred, readM180:readM180, readCL:readCL, readFR:readFR, readGC:readGC, MISSIONS:MISSIONS };
 }
 
 /* ---------------- rendering ---------------- */
@@ -584,6 +618,7 @@ function drawRail(){
 function drawClocks(){
   var now = new Date();
   $("cdIsi").textContent  = daysTo(MISSIONS.isi.exam, now).toLocaleString("en-IN");
+  $("cdPred").textContent = daysTo(MISSIONS.pred.exam, now).toLocaleString("en-IN");
   $("cdIimb").textContent = daysTo(MISSIONS.iimb.exam, now).toLocaleString("en-IN");
   $("cdEcon").textContent = daysTo(MISSIONS.econ.exam, now).toLocaleString("en-IN");
   $("cdFr").textContent   = daysTo(MISSIONS.fr.exam, now).toLocaleString("en-IN");
@@ -596,6 +631,11 @@ function drawProgress(){
   $("isiTopics").textContent = a.topics || "—";
   $("isiAcc").textContent    = a.acc;
   $("isiMocks").textContent  = a.mocks || "—";
+
+  var p = readPred(g("isiPredictor_v1"));
+  $("prHit").textContent   = p.hit;
+  $("prChk").textContent   = p.chk;
+  $("prRight").textContent = p.right;
 
   var b = readM180(g("m180_ms"), g("m180_qbest"), g("m180_read"));
   $("m180Ms").textContent   = b.ms;
