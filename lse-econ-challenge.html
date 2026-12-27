@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LSE Economics Challenge prep plan</title>
-<meta name="claude:search" content="A 13-day study plan app for a 50-question, 90-minute online economics multiple-choice challenge. It has a day-by-day schedule, a topic map built from the official sample paper, timed practice sets with a pace bar, interactive economics and statistics diagrams, and an exam-day checklist. Like an exam prep planner with a built-in mock test and concept explorer.">
+<meta name="claude:search" content="A 13-day study plan app for a 50-question, 90-minute online economics multiple-choice challenge. It has short step-by-step lessons with diagrams for each topic, a day-by-day schedule, a topic map built from the official sample paper, timed practice sets with a pace bar, interactive economics and statistics diagrams, and an exam-day checklist. Like an exam prep planner with a built-in mock test and concept explorer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -155,6 +155,36 @@ svg .pt2{fill:var(--blue);stroke:var(--panel);stroke-width:2}
 textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:10px;font-size:16px}
 select.cs{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:4px 8px;font-size:16px}
 .ni{border-top:1px solid var(--line);padding:12px 0}
+/* lessons */
+.lwrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.lwrap{grid-template-columns:minmax(0,1fr)}.lnav{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.lnav .ldom{display:none}.lnav button{flex:none;width:auto}}
+.lnav .ldom{font-weight:700;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.lnav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:8px 10px;min-height:40px;font-size:14px}
+.lnav button.on{background:var(--magsoft);border-color:var(--mag);font-weight:600}
+.lnav .tick{margin-left:auto;color:var(--ok);font-weight:700}
+.lidea{font-size:17px;max-width:70ch}
+.lvis{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--bg);border-radius:12px;padding:14px;margin:14px 0}
+@media(max-width:700px){.lvis{grid-template-columns:minmax(0,1fr)}}
+.lvis svg{width:100%;max-width:560px;display:block;margin:0 auto}
+.lnar p{font-size:17px;min-height:5.5em;margin:6px 0 12px}
+.dots{display:flex;gap:6px;margin-top:4px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--mag)}
+.fbox{background:var(--bluesoft);border-radius:12px;padding:14px}
+.fbox li,.trap li{margin:6px 0}
+.exl li{margin:6px 0}
+.lchk .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.lchk .opt.wrong{border-color:var(--bad)}
+svg .bx{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+svg .hl{fill:var(--magsoft);stroke:var(--mag);stroke-width:2}
+svg text.th{fill:var(--ink);font:600 13px "Red Hat Display",sans-serif}
+svg text.ts{fill:var(--muted);font-size:12px}
+svg text.tl{fill:var(--ink);font-size:12px;font-weight:600}
+svg text.tm{fill:var(--ink);font:600 11.5px "Red Hat Display",sans-serif}
+svg text.big{fill:var(--ink);font:700 20px "Red Hat Display",sans-serif}
+svg text.big.c1t{fill:var(--mag)}svg text.big.c3t{fill:var(--teal)}
+svg .ring1{fill:none;stroke:var(--mag);stroke-width:2}svg .ring3{fill:none;stroke:var(--teal);stroke-width:2}
+svg .fb{fill:var(--blue)}svg .fm{fill:var(--mag)}svg .fa{fill:var(--amber);opacity:.85}
+svg .vq{fill:var(--bluesoft);stroke:var(--blue);stroke-width:2}svg .vp{fill:var(--magsoft);stroke:var(--mag);stroke-width:2}
+svg .ah{stroke:none}svg .c1h{fill:var(--mag)}svg .c2h{fill:var(--blue)}svg .c3h{fill:var(--teal)}svg .c4h{fill:var(--amber)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -176,6 +206,7 @@ select.cs{min-height:40px;border-radius:8px;border:1px solid var(--line);backgro
 </header>
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs">
  <a href="#overview" data-t="overview">Overview</a>
+ <a href="#learn" data-t="learn">Learn</a>
  <a href="#plan" data-t="plan">Day by day</a>
  <a href="#topics" data-t="topics">Topic map</a>
  <a href="#concepts" data-t="concepts">Concepts</a>
@@ -206,6 +237,12 @@ select.cs{min-height:40px;border-radius:8px;border:1px solid var(--line);backgro
   </ul>
   <p class="tiny muted">Source: the challenge page at lsesuesec.org, read on 27 December 2026.</p>
  </div>
+</section>
+
+<section class="panel" id="p-learn">
+ <h2>Learn each topic</h2>
+ <p class="small muted" style="margin-top:-6px">14 short lessons, one per topic. Each diagram builds one step at a time: press Next and read the line beside it. Then try the worked example and the check question.</p>
+ <div class="lwrap"><nav class="lnav card" id="lnav" aria-label="Lessons"></nav><article class="card" id="lesson"></article></div>
 </section>
 
 <section class="panel" id="p-plan">
@@ -365,7 +402,7 @@ const QBY = {}; QB.forEach(q => QBY[q.id] = q);
 const KEY = 'lse-econ-v1';
 let st = {};
 try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
-['done','conf','notes','check','last'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {}; });
+['done','conf','notes','check','last','learned'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {}; });
 if (!Array.isArray(st.attempts)) st.attempts = [];
 if (typeof st.sample !== 'string') st.sample = '';
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -398,18 +435,20 @@ function header() {
   const mins = list.reduce((a, s) => a + s.durationMinutes, 0);
   $('today').innerHTML = '<div class="when">' + esc(label) + ': ' + esc(fmt(parseD(day), { weekday: 'long', day: 'numeric', month: 'long' })) + ' · about ' + mins + ' minutes</div><h3>' + (list.length === 1 ? esc(list[0].title) : list.length + ' sessions') + '</h3>' +
     list.map(s => '<label class="titem"><input type="checkbox" data-done="' + s.key + '"' + (st.done[s.key] ? ' checked' : '') + '><span><span class="tt">' + esc(s.title) + '</span> <span class="tiny" style="color:#5b6382">' + s.durationMinutes + ' min</span><br><span class="td">' + esc(s.description) + '</span></span></label>').join('') +
-    '<button class="btn blue tbtn" data-go="plan">See the whole plan</button>';
+    (list.find(s => s.topicId !== 'mix') ? '<button class="btn tbtn" data-go="learn-' + list.find(s => s.topicId !== 'mix').topicId + '">Start with the lesson</button> ' : '') + '<button class="btn blue tbtn" data-go="plan">See the whole plan</button>';
 }
 
 // ---------- tabs ----------
-const TABS = ['overview', 'plan', 'topics', 'concepts', 'practice', 'examday', 'progress'];
+const TABS = ['overview', 'learn', 'plan', 'topics', 'concepts', 'practice', 'examday', 'progress'];
 let current = '';
 function show(t) {
+  if (t.indexOf('learn-') === 0) { const id = t.slice(6); if (T[id] && id !== 'mix') { if (id !== lessonId) lstep = 0; lessonId = id; } t = 'learn'; }
   if (!TABS.includes(t)) t = 'overview';
   current = t;
   document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
   if (t === 'concepts') drawAll();
+  if (t === 'learn') renderLesson();
   if (t === 'overview') timeline();
   if (t === 'topics') topicMap();
   if (t === 'practice' && !run) practiceHome();
@@ -464,7 +503,7 @@ function renderDays() {
     const p = ph(s.date); if (p !== last) { o += '<div class="phase">' + p + '</div>'; last = p; }
     if (s.date !== lastDate && s.date === '2027-01-02') o += '<div class="dtag" style="margin:8px 0">Fri 1 Jan: rest day</div>';
     lastDate = s.date;
-    o += '<div class="dayblk' + (s.type === 'checkpoint' ? ' cp' : '') + (st.done[s.key] ? ' done' : '') + '" id="d-' + s.key + '"><div class="dayh"><input type="checkbox" aria-label="Done" data-done="' + s.key + '"' + (st.done[s.key] ? ' checked' : '') + '><div><div class="dtag">' + esc(fmt(parseD(s.date))) + ' · ' + s.durationMinutes + ' min · ' + typeLabel[s.type] + ' · ' + esc(T[s.topicId].name) + '</div><div style="font-weight:700">' + esc(s.title) + '</div><div class="small">' + esc(s.description) + '</div></div></div></div>';
+    o += '<div class="dayblk' + (s.type === 'checkpoint' ? ' cp' : '') + (st.done[s.key] ? ' done' : '') + '" id="d-' + s.key + '"><div class="dayh"><input type="checkbox" aria-label="Done" data-done="' + s.key + '"' + (st.done[s.key] ? ' checked' : '') + '><div><div class="dtag">' + esc(fmt(parseD(s.date))) + ' · ' + s.durationMinutes + ' min · ' + typeLabel[s.type] + ' · ' + esc(T[s.topicId].name) + '</div><div style="font-weight:700">' + esc(s.title) + '</div><div class="small">' + esc(s.description) + '</div>' + (s.topicId !== 'mix' ? '<button class="btn sec" style="min-height:36px;padding:4px 12px;margin-top:8px" data-go="learn-' + s.topicId + '">Read the lesson' + (st.learned[s.topicId] ? ' ✓' : '') + '</button>' : '') + '</div></div></div>';
   });
   $('days').innerHTML = o;
 }
@@ -514,7 +553,7 @@ function topicMap() {
         '<div class="k"><span>In the sample</span><span>' + (sc[t.id] || 0) + ' of 25</span></div><div class="bar mag"><i style="width:' + ((sc[t.id] || 0) / 6 * 100) + '%"></i></div>' +
         '<div class="k"><span>Your practice accuracy</span><span>' + (acc === null ? 'not tried' : acc + '% of ' + b[1]) + '</span></div><div class="bar teal"><i style="width:' + (acc || 0) + '%"></i></div>' +
         (sr ? '<div class="k"><span>Sample paper</span><span>' + sr[0] + '/' + sr[1] + '</span></div>' : '') +
-        '<div class="k"><span>' + pq + ' practice questions</span><button class="btn sec" style="min-height:36px;padding:4px 10px" data-drill="' + t.id + '">Drill</button></div></div>';
+        '<div class="k"><span>' + pq + ' practice questions</span><span><button class="btn sec" style="min-height:36px;padding:4px 10px" data-go="learn-' + t.id + '">Lesson' + (st.learned[t.id] ? ' ✓' : '') + '</button> <button class="btn sec" style="min-height:36px;padding:4px 10px" data-drill="' + t.id + '">Drill</button></span></div></div>';
     });
     o += '</div>';
   });
@@ -667,6 +706,7 @@ $('notes').addEventListener('input', e => { const n = e.target.dataset.nt; if (n
 $('copyupd').addEventListener('click', () => {
   const lines = ['Study plan update for the LSESU Economics Challenge (' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '):'];
   const dn = sessions.filter(s => st.done[s.key]).length; lines.push('- Sessions done: ' + dn + ' of ' + sessions.length);
+  lines.push('- Lessons marked learned: ' + Object.keys(st.learned).filter(k => st.learned[k]).length + ' of 14');
   const sr = sampleScore(); if (sr) lines.push('- Official sample: ' + sr.c + '/25; missed ' + (sr.wrong.map(i => 'Q' + (i + 1)).join(', ') || 'none'));
   st.attempts.slice(-6).forEach(a => lines.push('- ' + a.name + ': ' + a.correct + '/' + a.n + ' in ' + Math.round(a.secs / 60) + ' min'));
   const { by } = topicStats();
@@ -704,10 +744,10 @@ function P(svg, xmax, ymax, xl, yl) {
     '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + xl + '</text><text x="4" y="' + (Tp + 4) + '">' + yl + '</text>'];
   const api = {
     X, Y, W, H,
-    fn(f, x0, x1, cls, lab, lx) { let d = ''; const n = 60; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); if (y < -ymax * 0.05 || y > ymax * 1.05) continue; d += (d ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); } o.push('<path class="' + cls + '" d="' + d + '"/>'); if (lab) { const xx = lx == null ? x1 : lx, yy = Math.min(ymax, Math.max(0, f(xx))); o.push('<text class="lb ' + cls.split(' ')[0] + 't" x="' + Math.min(X(xx) + 4, W - 30) + '" y="' + (Y(yy) - 6) + '">' + lab + '</text>'); } return api; },
+    fn(f, x0, x1, cls, lab, lx) { let d = ''; const n = 60; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); if (y < -ymax * 0.05 || y > ymax * 1.05) continue; d += (d ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); } o.push('<path class="' + cls + '" d="' + d + '"/>'); if (lab) { const xx = lx == null ? x1 : lx, yy = Math.min(ymax, Math.max(0, f(xx))); let tx = X(xx) + 4, an = ''; if (tx + lab.length * 7.2 > W - 2) { tx = W - 2; an = ' text-anchor="end"'; } o.push('<text class="lb ' + cls.split(' ')[0] + 't" x="' + tx + '" y="' + Math.max(12, Y(yy) - 6) + '"' + an + '>' + lab + '</text>'); } return api; },
     poly(pts, cls) { o.push('<polygon class="' + cls + '" points="' + pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ') + '"/>'); return api; },
     seg(x0, y0, x1, y1, cls) { o.push('<line class="' + cls + '" x1="' + X(x0) + '" y1="' + Y(y0) + '" x2="' + X(x1) + '" y2="' + Y(y1) + '"/>'); return api; },
-    pt(x, y, lab, cls) { o.push('<circle class="' + (cls || 'pt') + '" cx="' + X(x) + '" cy="' + Y(y) + '" r="5.5"/>'); if (lab) o.push('<text class="lb" x="' + (X(x) + 8) + '" y="' + (Y(y) - 8) + '">' + lab + '</text>'); return api; },
+    pt(x, y, lab, cls) { o.push('<circle class="' + (cls || 'pt') + '" cx="' + X(x) + '" cy="' + Y(y) + '" r="5.5"/>'); if (lab) { let tx = X(x) + 8, an = ''; if (tx + String(lab).length * 7.2 > W - 2) { tx = X(x) - 8; an = ' text-anchor="end"'; } o.push('<text class="lb" x="' + tx + '" y="' + Math.max(12, Y(y) - 8) + '"' + an + '>' + lab + '</text>'); } return api; },
     text(x, y, t, cls, anchor) { o.push('<text class="' + (cls || '') + '" x="' + X(x) + '" y="' + Y(y) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + t + '</text>'); return api; },
     raw(s) { o.push(s); return api; },
     done() { svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H); svg.innerHTML = o.join(''); }
@@ -850,6 +890,451 @@ const DR = { 'g-el': drEl, 'g-ad': drAd, 'g-bd': drBd, 'g-mu': drMu, 'g-co': drC
 function drawAll() { Object.values(DR).forEach(f => { try { f(); } catch (e) { console.error(e); } }); drGm(); }
 document.querySelectorAll('#cgrid input[type=range]').forEach(r => r.addEventListener('input', () => { const svg = r.closest('.cw').querySelector('svg'); (DR[svg.id] || drawAll)(); }));
 let rT; const cObs = new ResizeObserver(() => { if (current !== 'concepts') return; clearTimeout(rT); rT = setTimeout(drawAll, 80); }); cObs.observe($('cgrid'));
+
+// ---------- lessons ----------
+// Topic lessons, written for Bhavin on 27 Dec 2026 using the dual-coding-designer
+// approach (garethmanning/education-agent-skills): each visual matches the
+// knowledge structure (graph, flowchart, comparison, matrix), labels sit on the
+// diagram itself, colour carries meaning, and the diagram is built step by step
+// beside its narration. Inserted into page.html's main script by build.py.
+
+function V(svg, W, H) {
+  const o = [];
+  const api = {
+    rect(x, y, w, h, cls, r) { o.push('<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 8 : r) + '"/>'); return api; },
+    text(x, y, t, cls, anchor) { o.push('<text class="' + (cls || '') + '" x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + t + '</text>'); return api; },
+    line(x1, y1, x2, y2, cls) { o.push('<line class="' + cls + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'); return api; },
+    arrow(x1, y1, x2, y2, cls) {
+      o.push('<line class="' + cls + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>');
+      const a = Math.atan2(y2 - y1, x2 - x1), s = 8;
+      const p = [[x2, y2], [x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45)], [x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45)]];
+      o.push('<polygon class="ah ' + cls.split(' ')[0] + 'h" points="' + p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') + '"/>');
+      return api;
+    },
+    circle(x, y, r, cls) { o.push('<circle class="' + cls + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>'); return api; },
+    raw(s) { o.push(s); return api; },
+    done() { svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.removeAttribute('height'); svg.innerHTML = o.join(''); }
+  };
+  return api;
+}
+
+const LESSONS = {
+'m-demand': {
+  mins: 12, diagram: 'g-el',
+  idea: 'Demand slopes down: when the price rises, people buy less. Supply slopes up: a higher price makes it worth producing more. The market settles where the two cross. Anything other than the good\'s own price (incomes, tastes, prices of related goods) shifts a whole curve. <b>Elasticity</b> measures how strongly quantity reacts to a change.',
+  steps: [
+    'Demand: price up the side, quantity along the bottom. A higher price means a lower quantity demanded.',
+    'Supply slopes up: at a higher price firms offer more.',
+    'Equilibrium E is the one price where buyers want exactly what sellers offer: here price 50, quantity 50.',
+    'Incomes rise (a normal good): the whole demand curve shifts right to D2. Price and quantity both rise, to E2.',
+    'Elasticity is about how flat demand is around a point. Flat: a small price change moves quantity a lot (elastic). Steep: quantity barely moves (inelastic).'
+  ],
+  draw(svg, s) {
+    const g = P(svg, 100, 100, 'Quantity', 'Price');
+    g.fn(q => 90 - 0.8 * q, 0, 100, 'c2', 'D', 92);
+    if (s >= 1) g.fn(q => 10 + 0.8 * q, 0, 100, 'c3', 'S', 92);
+    if (s >= 2) g.seg(50, 0, 50, 50, 'gl').seg(0, 50, 50, 50, 'gl').pt(50, 50, 'E');
+    if (s >= 3) g.fn(q => 106 - 0.8 * q, 0, 100, 'c2 dash', 'D2', 80).pt(60, 58, 'E2');
+    if (s >= 4) g.fn(q => 70 - 0.4 * q, 0, 100, 'c4 dash', 'flat: elastic', 2).fn(q => 150 - 2 * q, 28, 75, 'c1 dash', 'steep: inelastic', 32);
+    g.done();
+  },
+  formulas: ['PED = %ΔQd / %ΔP', '|PED| > 1 elastic: price up, revenue down', '|PED| < 1 inelastic: price up, revenue up', 'Income elasticity below 0: inferior good; above 1: luxury', 'Cross elasticity above 0: substitutes; below 0: complements'],
+  example: { q: 'A café raises coffee from 100 to 120 rupees and cups sold fall from 500 to 350. Elastic or inelastic, and what happens to revenue?',
+    steps: ['%ΔP = 20 / 100 = 20%', '%ΔQ = -150 / 500 = -30%', 'PED = -30 / 20 = -1.5. Bigger than 1 in size: elastic.', 'Revenue was 100 × 500 = 50,000 and is now 120 × 350 = 42,000. It fell, as the elastic rule says.'] },
+  traps: ['A change in the good\'s own price moves you along its curve; it never shifts the curve.', 'On a straight-line demand curve elasticity changes along the line: elastic near the top, inelastic near the bottom.'],
+  check: [{ q: 'Petrol prices rise 10% and quantity bought falls 2%. What is the PED, and what happens to petrol stations\' revenue?', o: ['-0.2; revenue rises', '-5; revenue falls', '-0.2; revenue falls', '-2; revenue rises'], a: 0, e: 'PED = -2 / 10 = -0.2. Inelastic, so a price rise raises revenue.' }]
+},
+'m-consumer': {
+  mins: 10, diagram: null,
+  idea: 'A consumer has a fixed budget and wants the most satisfaction from it. <b>Marginal utility</b> (MU) is the extra satisfaction from one more unit, and it falls the more you have. The best choice spends money so that the last rupee on each good brings the same MU.',
+  steps: [
+    'The budget line holds every bundle that costs exactly your income (here 120, with both prices 4). It meets each axis at income ÷ that good\'s price.',
+    'Indifference curves join bundles you like equally. Further out means happier. They bow inwards because the more X you have, the less Y you\'ll give up for one more X.',
+    'The best bundle B is on the highest curve that still touches the budget line. There the curve\'s slope equals the price ratio: MUx / Px = MUy / Py.',
+    'If X gets cheaper (4 to 3), the line pivots out along the X axis only, and the consumer reaches a higher curve at B2.'
+  ],
+  draw(svg, s) {
+    const g = P(svg, 42, 42, 'Good X', 'Good Y');
+    g.fn(x => 30 - x, 0, 30, 'c2', 'Budget line', 0.5);
+    if (s >= 1) { [120, 225, 400].forEach((k, i) => g.fn(x => k / x, k / 41, 41, 'c3' + (i === 1 ? '' : ' dash'), ['IC1', 'IC2', 'IC3'][i], 40)); }
+    if (s >= 2) g.pt(15, 15, 'B');
+    if (s >= 3) g.fn(x => 30 - 0.75 * x, 0, 40, 'c1').fn(x => 300 / x, 300 / 41, 41, 'c1 dash').pt(20, 15, 'B2');
+    g.done();
+  },
+  formulas: ['Best choice: MUx / Px = MUy / Py', 'Budget: income = Px·X + Py·Y', 'Budget line slope = -Px / Py; X intercept = income / Px'],
+  example: { q: 'MUx = 30 and Px = 10; MUy = 12 and Py = 3. Is she at her best bundle?',
+    steps: ['MU per rupee on X: 30 / 10 = 3', 'MU per rupee on Y: 12 / 3 = 4', 'The last rupee does more on Y. She should buy more Y and less X; as she does, MUy falls and MUx rises until the two match.'] },
+  traps: ['Compare MU per rupee, never MU alone.', 'Total utility can keep rising while marginal utility falls.'],
+  check: [{ q: 'Income is 60, Px = 6 and Py = 3. Where does the budget line meet the axes?', o: ['X = 10, Y = 20', 'X = 20, Y = 10', 'X = 6, Y = 3', 'X = 10, Y = 10'], a: 0, e: '60 / 6 = 10 units of X, or 60 / 3 = 20 units of Y.' }]
+},
+'m-cost': {
+  mins: 12, diagram: 'g-co',
+  idea: 'In the short run some inputs are fixed (rent, machines) and some vary (workers, materials). <b>Fixed cost</b> stays the same whatever the output. Extra workers eventually add less and less (diminishing returns), so <b>marginal cost</b> rises, and that bends the average cost curves into a U.',
+  steps: [
+    'Average fixed cost (AFC = FC ÷ Q) keeps falling: the same rent is spread over more units.',
+    'AVC and ATC are U-shaped. The gap between them is AFC, so they get closer as output grows.',
+    'MC cuts AVC and ATC at their lowest points. When the next unit costs less than the average, the average falls; when it costs more, the average rises.',
+    'Below the lowest AVC, shut down at once. Between lowest AVC and lowest ATC, keep producing for now at a loss. Above lowest ATC, the firm profits.'
+  ],
+  draw(svg, s) {
+    const F = 60, MC = q => 20 - 6 * q + 0.6 * q * q, AVC = q => 20 - 3 * q + 0.2 * q * q, ATC = q => F / q + AVC(q);
+    let qt = 1; for (let q = 1; q <= 15; q += 0.01) if (ATC(q) < ATC(qt)) qt = q;
+    const g = P(svg, 15, 40, 'Output', 'Cost per unit');
+    g.fn(q => F / q, 1.6, 15, 'c4 dash', 'AFC', 14);
+    if (s >= 1) g.fn(AVC, 0.5, 15, 'c3', 'AVC', 14.2).fn(ATC, 1.7, 15, 'c2', 'ATC', 14.2);
+    if (s >= 2) g.fn(MC, 0.5, 13, 'c1', 'MC', 12.4).pt(7.5, AVC(7.5)).pt(qt, ATC(qt));
+    if (s >= 3) g.seg(0, AVC(7.5), 15, AVC(7.5), 'gl dash').text(0.3, AVC(7.5) - 1.5, 'shut-down price ' + AVC(7.5).toFixed(2), 'lb').seg(0, ATC(qt), 15, ATC(qt), 'gl dash').text(0.3, ATC(qt) + 1, 'break-even price ' + ATC(qt).toFixed(1), 'lb');
+    g.done();
+  },
+  formulas: ['TC = FC + VC', 'ATC = AFC + AVC', 'MC = ΔTC / ΔQ (= dTC/dQ)', 'Shut down in the short run if price < minimum AVC'],
+  example: { q: 'TC = 100 + 10Q + Q². Find AFC, AVC, ATC and MC at Q = 10.',
+    steps: ['FC = 100 and VC = 10Q + Q² = 200', 'AFC = 100 / 10 = 10; AVC = 200 / 10 = 20; ATC = 30', 'MC = dTC/dQ = 10 + 2Q = 30', 'MC equals ATC, so Q = 10 is the bottom of the ATC curve.'] },
+  traps: ['Fixed cost never changes MC or the shut-down decision.', 'Diminishing marginal returns (short run, one input fixed) is not the same as decreasing returns to scale (long run, all inputs change).'],
+  check: [{ q: 'A firm\'s lowest AVC is 8 and lowest ATC is 12. The price is 10. In the short run it should:', o: ['shut down', 'keep producing at a loss', 'produce at a profit', 'double its output'], a: 1, e: 'Price covers variable cost (10 > 8) and helps pay fixed cost, so producing loses less than shutting down.' }]
+},
+'m-markets': {
+  mins: 10, diagram: 'g-mo',
+  idea: 'Market structures sit on a line from many small firms to a single seller. The fewer the firms, the more say each one has over its price. Every firm, in every structure, maximises profit where <b>MR = MC</b>.',
+  steps: [
+    'Perfect competition: many firms, identical product, free entry. Each firm takes the market price: its demand curve is flat.',
+    'Monopolistic competition: many firms with slightly different products (cafés, salons). A little price power, but new firms keep long-run profit at zero.',
+    'Oligopoly: a few big firms (telecoms, airlines). Each watches the others, so prices tend to stick. The top four firms hold most of the market.',
+    'Monopoly: one firm behind barriers to entry. Its demand slopes down, so MR lies below demand; it sets MR = MC and charges a price above MC.'
+  ],
+  draw(svg, s) {
+    const W = 360, H = 250, v = V(svg, W, H);
+    v.arrow(14, 26, 346, 26, 'c2').text(14, 16, 'many firms', 'ts').text(346, 16, 'one firm', 'ts', 'end');
+    const box = [
+      ['Perfect', 'competition', 'many · identical', 'flat'], ['Monopolistic', 'competition', 'many · differentiated', 'gentle'],
+      ['Oligopoly', '', 'few · either', 'kinked'], ['Monopoly', '', 'one · unique', 'steep']];
+    box.forEach((b, i) => {
+      if (s < i) return;
+      const x = 8 + i * 88, y = 40, w = 82;
+      v.rect(x, y, w, 196, i === s ? 'hl' : 'bx').text(x + w / 2, y + 20, b[0], 'tm', 'middle');
+      if (b[1]) v.text(x + w / 2, y + 35, b[1], 'tm', 'middle');
+      v.text(x + w / 2, y + 58, b[2].split(' · ')[0] + (b[2][0] === 'o' ? ' firm' : ' firms'), 'ts', 'middle').text(x + w / 2, y + 74, b[2].split(' · ')[1], 'ts', 'middle');
+      const ox = x + 12, oy = y + 176, gw = 58, gh = 80;
+      v.line(ox, oy - gh, ox, oy, 'ax').line(ox, oy, ox + gw, oy, 'ax');
+      if (b[3] === 'flat') v.line(ox, oy - 40, ox + gw, oy - 40, 'c2').text(ox + gw, oy - 46, 'D = MR', 'tl', 'end');
+      if (b[3] === 'gentle') v.line(ox, oy - 60, ox + gw, oy - 25, 'c2').text(ox + gw, oy - 30, 'D', 'tl', 'end');
+      if (b[3] === 'kinked') v.line(ox, oy - 56, ox + 26, oy - 44, 'c2').line(ox + 26, oy - 44, ox + 40, oy - 6, 'c2').text(ox + 28, oy - 50, 'kink', 'tl');
+      if (b[3] === 'steep') v.line(ox, oy - gh + 4, ox + gw, oy - 8, 'c2').line(ox, oy - gh + 4, ox + gw / 2, oy - 8, 'c1').text(ox + gw, oy - 16, 'D', 'tl', 'end').text(ox + gw / 2 - 4, oy - 4, 'MR', 'tl', 'end');
+    });
+    v.done();
+  },
+  formulas: ['All firms: profit is largest where MR = MC', 'Perfect competition: P = MR = MC; long run P = minimum ATC', 'Linear demand P = a - bQ gives MR = a - 2bQ', 'Four-firm concentration ratio = sum of the four largest market shares'],
+  example: { q: 'A monopolist faces P = 100 - 2Q and MC = 20. Find its output and price, and compare with competition.',
+    steps: ['TR = 100Q - 2Q², so MR = 100 - 4Q', 'MR = MC: 100 - 4Q = 20, so Q = 20', 'Read the price off demand: P = 100 - 40 = 60', 'Competition would produce where P = MC = 20: Q = 40. The monopoly makes half as much and charges three times the price.'] },
+  traps: ['Read the monopoly price from the demand curve, not the MR curve.', 'Zero economic profit still pays the owners a normal return.'],
+  check: [{ q: 'Which structure has many firms selling slightly different products?', o: ['Perfect competition', 'Monopolistic competition', 'Oligopoly', 'Monopoly'], a: 1, e: 'Many firms like perfect competition, but differentiated products give each a little price power.' }]
+},
+'m-game': {
+  mins: 10, diagram: 'gm',
+  idea: 'Game theory studies choices when your payoff depends on what someone else does. Put the payoffs in a matrix, find each player\'s best reply to every move of the other, and look for the cell where both are already replying best: a <b>Nash equilibrium</b>.',
+  steps: [
+    'Two firms each price High or Low. A picks the row, B picks the column. Each cell shows (A\'s profit, B\'s profit).',
+    'A\'s best replies: if B goes High, A earns more with Low (8 > 6); if B goes Low, Low again (4 > 2). Low is A\'s dominant strategy.',
+    'B faces the mirror image, so Low is dominant for B too.',
+    'Both best replies meet at (Low, Low): the Nash equilibrium, 4 each. Yet (High, High) would give both 6. Each acting alone makes both worse off: the prisoners\' dilemma.'
+  ],
+  draw(svg, s) {
+    const v = V(svg, 360, 230), x0 = 110, y0 = 50, cw = 120, ch = 70;
+    const pay = [[[6, 6], [2, 8]], [[8, 2], [4, 4]]], lab = ['High', 'Low'];
+    v.text(x0 + cw, 18, 'Firm B', 'th', 'middle').text(16, y0 + ch, 'Firm A', 'th');
+    lab.forEach((l, i) => { v.text(x0 + cw / 2 + i * cw, 40, l, 'ts', 'middle').text(x0 - 10, y0 + ch / 2 + i * ch + 4, l, 'ts', 'end'); });
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) {
+      const ne = s >= 3 && r === 1 && c === 1, coop = s >= 3 && r === 0 && c === 0;
+      v.rect(x0 + c * cw, y0 + r * ch, cw, ch, ne ? 'hl' : 'bx', 0);
+      const aBest = s >= 1 && r === 1, bBest = s >= 2 && c === 1;
+      v.text(x0 + c * cw + cw / 2 - 18, y0 + r * ch + ch / 2 + 6, String(pay[r][c][0]), aBest ? 'big c1t' : 'big', 'middle')
+        .text(x0 + c * cw + cw / 2, y0 + r * ch + ch / 2 + 6, ',', 'big', 'middle')
+        .text(x0 + c * cw + cw / 2 + 18, y0 + r * ch + ch / 2 + 6, String(pay[r][c][1]), bBest ? 'big c3t' : 'big', 'middle');
+      if (aBest) v.circle(x0 + c * cw + cw / 2 - 18, y0 + r * ch + ch / 2, 15, 'ring1');
+      if (bBest) v.circle(x0 + c * cw + cw / 2 + 18, y0 + r * ch + ch / 2, 15, 'ring3');
+      if (ne) v.text(x0 + c * cw + cw / 2, y0 + r * ch + ch - 8, 'Nash equilibrium', 'tl', 'middle');
+      if (coop) v.text(x0 + c * cw + cw / 2, y0 + r * ch + ch - 8, 'better for both', 'tl', 'middle');
+    }
+    v.done();
+  },
+  formulas: ['Dominant strategy: best whatever the other player does', 'Nash equilibrium: nobody gains by changing their move alone', 'Sequential game: solve from the last move backwards', 'Bertrand (identical goods, price competition): price = MC'],
+  example: { q: 'An entrant chooses Enter or Stay out. If it enters, the incumbent chooses Fight or Accommodate. Payoffs (entrant, incumbent): Stay out (0, 10); Enter, Fight (-2, 2); Enter, Accommodate (3, 5). What happens?',
+    steps: ['Start at the last move: after entry the incumbent compares Fight 2 with Accommodate 5, so it accommodates.', 'The entrant knows this: Enter gives 3, Stay out gives 0.', 'Outcome: Enter, Accommodate. The threat to fight isn\'t credible.'] },
+  traps: ['A Nash equilibrium need not be the best outcome for the players.', 'A game can have no dominant strategies and still have one or more Nash equilibria.'],
+  check: [{ q: 'Row earns 5 (Up) or 3 (Down) when Column plays Left, and 1 (Up) or 4 (Down) when Column plays Right. Does Row have a dominant strategy?', o: ['Yes: Up', 'Yes: Down', 'No', 'Can\'t tell without Column\'s payoffs'], a: 2, e: 'Up is better against Left (5 > 3) but Down is better against Right (4 > 1), so neither always wins. Row\'s own payoffs are enough to tell.' }]
+},
+'m-policy': {
+  mins: 10, diagram: 'g-ex',
+  idea: 'Markets ignore costs or benefits that land on other people: <b>externalities</b>. Pollution is an external cost, so the market produces too much. The fix is to make the producer feel that cost, with a tax equal to the external cost per unit (a <b>Pigouvian tax</b>).',
+  steps: [
+    'Demand shows what buyers gain from each unit. MPC is the firm\'s own cost of making it.',
+    'Left alone, the market settles where demand meets MPC: 45 units.',
+    'Each unit also costs the neighbours 20 in pollution, so the true cost is MSC, 20 higher. Society\'s best output is 35 units.',
+    'Units 35 to 45 cost society more than they are worth: the pink triangle is the welfare loss.',
+    'A tax of 20 per unit lifts the firm\'s cost onto MSC, and the market now chooses 35 by itself.'
+  ],
+  draw(svg, s) {
+    const g = P(svg, 100, 100, 'Quantity', 'Price and cost');
+    if (s >= 3) g.poly([[35, 65], [45, 55], [45, 75]], 'f1');
+    g.fn(q => 100 - q, 0, 100, 'c2', 'Demand (MSB)', 72).fn(q => 10 + q, 0, 90, 'c3', 'MPC', 72);
+    if (s >= 1) g.pt(45, 55, 'Market');
+    if (s >= 2) g.fn(q => 30 + q, 0, 70, 'c1', s >= 4 ? 'MSC = MPC + tax' : 'MSC', 12).pt(35, 65, 'Best', 'pt2');
+    g.done();
+  },
+  formulas: ['Best output: MSB = MSC', 'Pigouvian tax = marginal external cost', 'Benefit to others (vaccines): subsidy = marginal external benefit', 'The less elastic side of the market pays more of a tax'],
+  example: { q: 'Qd = 100 - P and Qs = P - 20. The government sets a maximum price of 50. What happens?',
+    steps: ['Equilibrium: 100 - P = P - 20, so P = 60 and Q = 40', '50 is below 60, so the ceiling bites', 'At 50: Qd = 50 and Qs = 30', 'Shortage of 20 units, so expect queues or black markets.'] },
+  traps: ['A maximum price only matters below equilibrium; a minimum price only above it.', 'A public good is non-rival and non-excludable. Being provided by government is not the definition.'],
+  check: [{ q: 'Vaccination also protects people around you. Left alone, the market will:', o: ['over-consume vaccines', 'under-consume vaccines', 'reach the social optimum', 'stop supplying vaccines'], a: 1, e: 'Buyers ignore the benefit to others, so they buy less than is best for society.' }]
+},
+'M-adas': {
+  mins: 12, diagram: 'g-ad',
+  idea: '<b>Aggregate demand</b> (AD) is total spending in the economy: C + I + G + (X - M). <b>Short-run aggregate supply</b> (SRAS) shows how much firms produce at each price level. <b>Long-run supply</b> (LRAS) is potential output. Where AD meets SRAS sets today\'s output and price level.',
+  steps: [
+    'Start at potential: AD and SRAS cross on LRAS at output 100. No output gap.',
+    'A spending boom (tax cut, weaker rupee, more government spending) shifts AD right. Output goes above potential: an inflationary gap, and prices rise.',
+    'Closing it takes contractionary policy, such as higher interest rates or less spending, which shifts AD back left.',
+    'An oil price shock instead shifts SRAS left: prices rise and output falls together. That is stagflation.'
+  ],
+  draw(svg, s) {
+    const g = P(svg, 200, 200, 'Real output', 'Price level');
+    g.seg(100, 0, 100, 195, 'c3 dash').text(100, 194, 'LRAS', 'lb c3t', 'middle');
+    g.fn(y => 200 - y, 10, 190, 'c2', 'AD', 168).fn(y => y, 10, 190, 'c1', 'SRAS', 176).pt(100, 100, 'E');
+    if (s === 1 || s === 2) g.fn(y => 240 - y, 50, 200, 'c2 dash', 'AD2', 180).pt(120, 120, 'E2');
+    if (s === 2) g.text(40, 22, 'policy shifts AD2 back to AD', 'lb c2t');
+    if (s >= 3) g.fn(y => 40 + y, 0, 150, 'c1 dash', 'SRAS2', 140).pt(80, 120, 'stagflation');
+    g.done();
+  },
+  formulas: ['GDP = C + I + G + (X - M)', 'Real growth ≈ nominal growth - inflation', 'Inflation = (new CPI - old CPI) / old CPI', 'Unemployment rate = unemployed / labour force'],
+  example: { q: 'C = 500, I = 120, G = 180, exports 90, imports 110. Find GDP. Then the CPI goes from 150 to 159: find inflation.',
+    steps: ['GDP = 500 + 120 + 180 + 90 - 110 = 780', 'Inflation = (159 - 150) / 150 = 9 / 150 = 6%'] },
+  traps: ['Imports are subtracted: that spending buys other countries\' output.', 'The unemployment rate divides by the labour force, not the whole population.'],
+  check: [{ q: 'Which shifts AD to the right?', o: ['A rise in oil prices', 'A weaker currency', 'A rise in interest rates', 'Higher productivity'], a: 1, e: 'A weaker currency makes exports cheaper abroad, raising net exports. Oil and productivity shift SRAS; higher rates shift AD left.' }]
+},
+'M-money': {
+  mins: 12, diagram: 'g-bd',
+  idea: 'Central banks steer the economy through the amount of money and the price of borrowing. Their tools are the <b>policy interest rate</b> and buying or selling government bonds (<b>open market operations</b>). Bond prices and interest rates always move in opposite directions.',
+  steps: [
+    'The central bank buys bonds from banks and pays with newly created money.',
+    'Banks now hold more reserves and can lend more, so the money supply rises.',
+    'More money to lend pushes interest rates down. Bond prices go the other way, up: they sit on a seesaw.',
+    'Cheaper borrowing lifts spending and investment: AD shifts right, raising output and inflation. Selling bonds runs the whole chain backwards.'
+  ],
+  draw(svg, s) {
+    const v = V(svg, 360, 250);
+    const bx = [['Central bank', 'buys bonds'], ['Bank reserves', '↑'], ['Money supply', '↑'], ['Interest rates', '↓'], ['Spending, AD', '↑'], ['Output, inflation', '↑']];
+    const show = [0, 1, 2, 3, 4, 5].filter(i => i <= [0, 2, 3, 5][s]);
+    show.forEach(i => {
+      const col = i % 2, row = Math.floor(i / 2), x = 14 + col * 182, y = 12 + row * 62;
+      v.rect(x, y, 150, 44, i === show[show.length - 1] ? 'hl' : 'bx').text(x + 75, y + 19, bx[i][0], 'th', 'middle').text(x + 75, y + 36, bx[i][1], 'ts', 'middle');
+      if (i > 0) { const pc = (i - 1) % 2, pr = Math.floor((i - 1) / 2), px = 14 + pc * 182, py = 12 + pr * 62; if (pr === row) v.arrow(px + 152, py + 22, x - 2, y + 22, 'c2'); else v.arrow(px + 75, py + 46, x + 75, y - 2, 'c2'); }
+    });
+    if (s >= 2) {
+      v.line(110, 236, 250, 206, 'c1').circle(180, 224, 5, 'pt2').text(110, 228, 'rates ↓', 'tl', 'middle').text(250, 198, 'bond prices ↑', 'tl', 'middle');
+    }
+    v.done();
+  },
+  formulas: ['MV = PQ (quantity theory)', 'Money multiplier = 1 / reserve ratio', 'Real interest rate ≈ nominal rate - inflation', 'Bond paying C a year for ever: price = C / rate', 'Inflation targets: UK, US, euro area 2%; India 4% CPI (2% to 6% band)'],
+  example: { q: 'A bond pays 80 rupees a year for ever. Interest rates rise from 4% to 8%. What happens to its price?',
+    steps: ['Before: 80 / 0.04 = 2,000', 'After: 80 / 0.08 = 1,000', 'Doubling the rate halved the price.'] },
+  traps: ['Buying bonds is expansionary (money goes in); selling is contractionary.', 'The secondary market is where existing bonds trade between investors, not where new ones are sold.'],
+  check: [{ q: 'With MV = PQ, V and Q fixed, the money supply doubles. The price level:', o: ['halves', 'stays the same', 'doubles', 'rises 10%'], a: 2, e: 'P = MV / Q, so P moves one for one with M.' }]
+},
+'M-fiscal': {
+  mins: 10, diagram: 'g-mu',
+  idea: 'When the government spends 100, that becomes someone\'s income. They spend part of it (the <b>marginal propensity to consume</b>, MPC) and the rest leaks out as saving, tax or imports. Each round is smaller, and all the rounds add up to the <b>multiplier</b>.',
+  steps: [
+    'Round 1: the government spends 100 on a road.',
+    'Round 2: workers spend 80% of it (MPC 0.8) and save 20%, which leaks out.',
+    'Each round is 80% of the last: 100 + 80 + 64 + 51 + … adds up to 500. Multiplier = 1 / (1 - 0.8) = 5.',
+    'Add taxes and imports and more leaks out each round. With only 50% passed on, the rounds add up to 200: a multiplier of 2.'
+  ],
+  draw(svg, s) {
+    const v = V(svg, 360, 224), n = s === 0 ? 1 : s === 1 ? 2 : 10, bw = 32;
+    for (let i = 0; i < n; i++) {
+      const val = 100 * Math.pow(0.8, i), h = val * 1.5, x = 14 + i * 34;
+      v.rect(x, 190 - h, bw - 6, h, i ? 'fb' : 'fm', 3);
+      if (i < 5) v.text(x + (bw - 6) / 2, 184 - h, Math.round(val), 'ts', 'middle');
+    }
+    if (s >= 3) for (let i = 0; i < 6; i++) { const val = 100 * Math.pow(0.5, i), h = val * 1.5, x = 14 + i * 34 + 8; v.rect(x, 190 - h, 12, h, 'fa', 2); }
+    if (s >= 1) v.text(14, 212, 'each round: 80% spent again, 20% leaks out', 'tl');
+    v.text(346, 18, s >= 2 ? 'total: 500' : 'round by round', 'th', 'end');
+    if (s >= 3) v.text(346, 36, 'amber: with tax and imports, total 200', 'tl', 'end');
+    v.done();
+  },
+  formulas: ['Closed economy, no tax: k = 1 / (1 - MPC)', 'With tax rate t and import share MPM: k = 1 / (1 - MPC(1 - t) + MPM)', 'Balanced budget multiplier = 1', 'Fiscal deficit = spending - receipts other than borrowing'],
+  example: { q: 'MPC 0.9, tax rate 0.2, MPM 0.12. Find the multiplier and the effect of 40 more spending.',
+    steps: ['Spent from each extra rupee of income: 0.9 × (1 - 0.2) = 0.72', 'Leaks: 1 - 0.72 + 0.12 = 0.40', 'k = 1 / 0.40 = 2.5', 'GDP rises by 40 × 2.5 = 100'] },
+  traps: ['Crowding out: government borrowing can push up interest rates and cut private investment.', 'Automatic stabilisers (benefits, progressive taxes) work without any new decision.'],
+  check: [{ q: 'MPC = 0.75 in a closed economy with no taxes. The multiplier is:', o: ['0.75', '1.33', '3', '4'], a: 3, e: '1 / (1 - 0.75) = 4.' }]
+},
+'M-open': {
+  mins: 10, diagram: null,
+  idea: 'Countries gain from trade by specialising in what they give up least to make: <b>comparative advantage</b>. <b>Exchange rates</b> decide how expensive each country\'s goods are to foreigners.',
+  steps: [
+    'Country X: a worker makes 10 cloth or 5 wheat. Each cloth costs X half a wheat.',
+    'Country Y: a worker makes 6 cloth or 6 wheat. Each cloth costs Y a whole wheat.',
+    'X gives up less wheat per cloth, so X makes cloth and Y makes wheat. Trading at, say, 0.75 wheat per cloth leaves both better off than making everything themselves.',
+    'Exchange rates: if the rupee weakens, Indian exports get cheaper abroad and imports dearer at home, so net exports rise.'
+  ],
+  draw(svg, s) {
+    const g = P(svg, 12, 8, 'Cloth', 'Wheat');
+    g.fn(c => 5 - c / 2, 0, 10, 'c2', 'X: 1 cloth = 0.5 wheat', 6);
+    if (s >= 1) g.fn(c => 6 - c, 0, 6, 'c1', 'Y: 1 cloth = 1 wheat', 2.5);
+    if (s >= 2) g.pt(10, 0, 'X makes cloth', 'pt2').pt(0, 6, 'Y makes wheat');
+    g.done();
+  },
+  formulas: ['Opportunity cost of 1 unit of A = units of B given up ÷ units of A gained', 'PPP exchange rate = price at home ÷ price abroad', 'Current account = goods and services + primary income + secondary income (remittances)', 'Tariff: home price ↑, home output ↑, imports ↓, deadweight loss'],
+  example: { q: 'A burger costs 250 rupees in India and 5 dollars in the US. The market rate is 85 rupees per dollar. Is the rupee over- or undervalued by PPP?',
+    steps: ['PPP rate = 250 / 5 = 50 rupees per dollar', 'The market gives 85 rupees per dollar, more than 50', 'A dollar buys more in India than PPP says it should, so the rupee is undervalued.'] },
+  traps: ['Absolute advantage (more output) doesn\'t decide trade; comparative advantage (lower opportunity cost) does.', 'A minimum wage above equilibrium causes unemployment in a competitive labour market.'],
+  check: [{ q: 'Money sent home by Indians working abroad is recorded in India\'s:', o: ['capital account', 'current account', 'fiscal deficit', 'foreign reserves only'], a: 1, e: 'Remittances are current transfers: the secondary income part of the current account.' }]
+},
+'q-desc': {
+  mins: 10, diagram: null,
+  idea: 'Describe data by its <b>centre</b> (mean, median, mode) and its <b>spread</b> (range, standard deviation). The <b>coefficient of variation</b> compares spread between data sets with different sizes or units.',
+  steps: [
+    'Five values on a number line: 2, 4, 4, 6, 9.',
+    'Median 4 is the middle value; mode 4 is the most common.',
+    'Mean 5 is the balance point. The 9 drags it to the right of the median: the data are right-skewed.',
+    'Standard deviation ≈ 2.37, the typical distance from the mean. Coefficient of variation = 2.37 ÷ 5 ≈ 0.47.'
+  ],
+  draw(svg, s) {
+    const v = V(svg, 360, 190), X = x => 20 + x * 32;
+    v.line(X(0), 120, X(10), 120, 'ax');
+    for (let i = 0; i <= 10; i++) v.line(X(i), 116, X(i), 124, 'ax').text(X(i), 140, i, 'ts', 'middle');
+    const cnt = {}; [2, 4, 4, 6, 9].forEach(x => { cnt[x] = (cnt[x] || 0) + 1; v.circle(X(x), 120 - 14 * cnt[x], 6, 'pt2'); });
+    if (s >= 1) v.line(X(4), 60, X(4), 112, 'c3').text(X(4), 54, 'median = mode = 4', 'tl', 'middle');
+    if (s >= 2) v.raw('<polygon class="fm" points="' + X(5) + ',126 ' + (X(5) - 9) + ',142 ' + (X(5) + 9) + ',142"/>').text(X(5), 160, 'mean 5', 'tl', 'middle');
+    if (s >= 3) v.line(X(5 - 2.37), 176, X(5 + 2.37), 176, 'c1').line(X(5 - 2.37), 170, X(5 - 2.37), 182, 'c1').line(X(5 + 2.37), 170, X(5 + 2.37), 182, 'c1').text(X(8.2), 180, '±1 SD', 'tl');
+    v.done();
+  },
+  formulas: ['Mean = sum ÷ n; SD = √(Σ(x - mean)² ÷ n)', 'Coefficient of variation = SD ÷ mean', 'P(A or B) = P(A) + P(B) - P(A and B)', 'Independent: P(A and B) = P(A) × P(B)', 'Binomial: P(k of n) = nCk pᵏ (1 - p)ⁿ⁻ᵏ; expected value = Σ x·p'],
+  example: { q: 'Asset 1: mean return 8%, SD 4%. Asset 2: mean 20%, SD 6%. Which is riskier for each unit of return?',
+    steps: ['CV of asset 1 = 4 / 8 = 0.5', 'CV of asset 2 = 6 / 20 = 0.3', 'Asset 1 has more risk per unit of return, even though its SD is smaller.'] },
+  traps: ['Dividing by n - 1 gives the sample SD; check which the question wants.', 'Without replacement, the second probability changes: 3/5 then 2/4.'],
+  check: [{ q: 'P(A) = 0.3 and P(B) = 0.5, independent. P(A and B) is:', o: ['0.8', '0.15', '0.2', '0.65'], a: 1, e: 'Independent events multiply: 0.3 × 0.5 = 0.15. (0.65 is P(A or B).)' }]
+},
+'q-infer': {
+  mins: 12, diagram: 'g-ci',
+  idea: 'We use a sample to judge a claim about everyone. A <b>95% confidence interval</b> is a range built so that 95% of such ranges catch the true value. A <b>hypothesis test</b> rejects "no effect" when the result would be very unlikely if there really were no effect.',
+  steps: [
+    'If the null hypothesis (no effect) is true, test results spread out like this bell curve around 0.',
+    'The pink tails hold the most extreme 5%, beyond ±1.96. Landing there counts as significant at 5%.',
+    'Our result is 2.4: inside a tail. So p < 0.05 and we reject the null.',
+    'The same idea as an interval: a 95% CI that leaves out 0 means significant at 5%; one that includes 0 does not.'
+  ],
+  draw(svg, s) {
+    const g = P(svg, 8, 0.5, 'test result (0 = no effect)', ''), f = x => Math.exp(-((x - 4) ** 2) / 2) / Math.sqrt(2 * Math.PI);
+    if (s >= 1) { const L = [], R = []; for (let x = 0; x <= 2.04; x += 0.05) L.push([x, f(x)]); for (let x = 5.96; x <= 8; x += 0.05) R.push([x, f(x)]); g.poly([[0, 0]].concat(L, [[2.04, 0]]), 'f1').poly([[5.96, 0]].concat(R, [[8, 0]]), 'f1').text(1.1, 0.07, '2.5%', 'lb c1t', 'middle').text(6.9, 0.07, '2.5%', 'lb c1t', 'middle'); }
+    g.fn(f, 0, 8, 'c2');
+    [-3, -2, -1, 0, 1, 2, 3].forEach(z => g.text(z + 4, -0.03, String(z), 'ts', 'middle'));
+    if (s >= 2) g.seg(6.4, 0, 6.4, 0.3, 'c1').text(6.4, 0.32, 'our result 2.4', 'lb c1t', 'middle');
+    if (s >= 3) g.seg(4.44, 0.45, 8, 0.45, 'c3').text(4.44, 0.45, '|', 'lb c3t', 'middle').seg(4, 0, 4, 0.48, 'gl dash').text(4.6, 0.42, '95% CI misses 0', 'lb c3t');
+    g.done();
+  },
+  formulas: ['95% CI ≈ estimate ± 1.96 × SE; the estimate is its midpoint', 'Width of the interval ∝ 1 / √n', 'Type I error: reject a true null (chance α). Type II: keep a false null', 'P(at least one false alarm in n tests) = 1 - (1 - α)ⁿ', 'Simple regression: R² = r²'],
+  example: { q: 'A slope estimate is -0.15 with standard error 0.32. Is it significant at 5%?',
+    steps: ['1.96 × 0.32 ≈ 0.63', 'CI = -0.15 ± 0.63 = (-0.78, 0.48)', 'The interval includes 0, so the slope is not significant at 5%.'] },
+  traps: ['A p-value is not the chance that the null is true.', 'Correlation alone never shows causation, and a bigger sample doesn\'t remove selection bias.'],
+  check: [{ q: 'A survey on online shopping only asks people inside one shopping mall. The main problem is:', o: ['too small a sample', 'selection bias', 'a Type II error', 'a low R²'], a: 1, e: 'Mall shoppers aren\'t typical of everyone, whatever the sample size.' }]
+},
+'x-algebra': {
+  mins: 12, diagram: 'g-df',
+  idea: 'A <b>derivative</b> is a slope: how fast one thing changes as another rises. In economics "marginal" means derivative: MC = dTC/dQ, MR = dTR/dQ. To find the top of a curve, set its derivative to zero.',
+  steps: [
+    'Total revenue TR = 100Q - 2Q² rises, peaks, then falls.',
+    'At Q = 10 the tangent climbs steeply: MR = dTR/dQ = 100 - 4(10) = 60.',
+    'At Q = 25 the tangent is flat: MR = 0. That is the top of the curve.',
+    'Beyond the top the slope is negative: MR < 0. The second derivative, -4, is negative, which confirms a maximum.'
+  ],
+  draw(svg, s) {
+    const TR = x => 100 * x - 2 * x * x, g = P(svg, 50, 1400, 'Quantity', 'Total revenue');
+    g.fn(TR, 0, 50, 'c2', 'TR', 44);
+    const tan = (q, cls, lab) => { const m = 100 - 4 * q, a = Math.max(0, q - 9), b = Math.min(50, q + 9); g.seg(a, Math.max(0, TR(q) + m * (a - q)), b, Math.max(0, TR(q) + m * (b - q)), cls).pt(q, TR(q), lab); };
+    if (s >= 1) tan(10, 'c1', 'MR = 60');
+    if (s >= 2) tan(25, 'c3', 'MR = 0: peak');
+    if (s >= 3) tan(38, 'c4', 'MR = -52');
+    g.done();
+  },
+  formulas: ['d(xⁿ)/dx = n xⁿ⁻¹', 'Maximum or minimum where f′(x) = 0; f″ < 0 maximum, f″ > 0 minimum', 'Point elasticity = (dQ/dP) × (P/Q); for Q = A·Pᵏ it equals k', 'Q = K^a L^b: a + b = 1 constant returns, above 1 increasing, below 1 decreasing'],
+  example: { q: 'A monopolist faces P = 80 - 2Q with MC = 20. Find the best price.',
+    steps: ['TR = P × Q = 80Q - 2Q²', 'MR = dTR/dQ = 80 - 4Q', 'MR = MC: 80 - 4Q = 20, so Q = 15', 'Price from demand: P = 80 - 30 = 50'] },
+  traps: ['A monopolist sets MR = MC, not P = MC.', 'A zero derivative can be a minimum: check the second derivative.'],
+  check: [{ q: 'TC = 20 + 3Q². What is marginal cost at Q = 4?', o: ['24', '68', '12', '48'], a: 0, e: 'MC = dTC/dQ = 6Q = 24. (68 is TC itself.)' }]
+},
+'x-logic': {
+  mins: 8, diagram: null,
+  idea: 'A <b>vector</b> has a length and a direction. Its length comes from Pythagoras, and the <b>dot product</b> tells you about the angle between two vectors (zero means a right angle). Logic questions test whether a conclusion must follow from what you are told.',
+  steps: [
+    'a = (3, 4): 3 across and 4 up.',
+    'Its length is √(3² + 4²) = 5: the long side of a 3-4-5 triangle.',
+    'b = (-4, 3). Dot product a·b = 3 × (-4) + 4 × 3 = 0, so a and b are at right angles.',
+    'Logic: "if P then Q" means every P sits inside Q. So "not Q" gives "not P". But Q alone tells you nothing about P.'
+  ],
+  draw(svg, s) {
+    const v = V(svg, 360, 220), O = [110, 140], u = 22, X = x => O[0] + x * u, Y = y => O[1] - y * u;
+    for (let i = -4; i <= 4; i++) { v.line(X(i), Y(-2.5), X(i), Y(5), 'gl'); }
+    for (let j = -2; j <= 5; j++) { v.line(X(-4.5), Y(j), X(4.5), Y(j), 'gl'); }
+    v.line(X(-4.5), Y(0), X(4.5), Y(0), 'ax').line(X(0), Y(-2.5), X(0), Y(5), 'ax');
+    v.arrow(X(0), Y(0), X(3), Y(4), 'c2').text(X(3) + 4, Y(4) - 4, 'a = (3, 4)', 'tl');
+    if (s >= 1) v.line(X(0), Y(0), X(3), Y(0), 'c3 dash').line(X(3), Y(0), X(3), Y(4), 'c3 dash').text(X(1.5), Y(0) + 14, '3', 'tl', 'middle').text(X(3) + 6, Y(2), '4', 'tl').text(X(1.2), Y(2.4), '5', 'th');
+    if (s >= 2) v.arrow(X(0), Y(0), X(-4), Y(3), 'c1').text(X(-4.5), Y(3) - 10, 'b = (-4, 3)', 'tl').text(X(-1.2), Y(4.6), 'a·b = 0: right angle', 'tl', 'middle');
+    if (s >= 3) { v.circle(300, 110, 52, 'vq').circle(300, 124, 24, 'vp').text(300, 128, 'P', 'th', 'middle').text(300, 76, 'Q', 'th', 'middle').text(300, 186, 'if P then Q', 'tl', 'middle'); }
+    v.done();
+  },
+  formulas: ['Length of (a, b) = √(a² + b²)', 'Dot product a·b = a₁b₁ + a₂b₂; zero means perpendicular', 'Area of a triangle = ½ × base × height (consumer surplus is a triangle)', '"If P then Q" equals "if not Q then not P"'],
+  example: { q: 'Demand is P = 50 - Q and the price is 20. Find consumer surplus.',
+    steps: ['At P = 20, Q = 30', 'Consumer surplus is the triangle under demand and above the price', 'Height 50 - 20 = 30, base 30', 'Area = ½ × 30 × 30 = 450'] },
+  traps: ['"If P then Q" does not give "if Q then P": that is the classic fallacy.', 'A dot product is a single number, not a vector.'],
+  check: [{ q: 'The vectors (1, 2) and (4, -2):', o: ['are parallel', 'are perpendicular', 'have equal length', 'have a dot product of 8'], a: 1, e: '1 × 4 + 2 × (-2) = 0, so they are at right angles.' }]
+}
+};
+
+let lessonId = 'm-demand', lstep = 0, lex = 0;
+const LORDER = data.topics.filter(t => t.id !== 'mix').map(t => t.id);
+function renderLnav() {
+  let o = '', last = '';
+  LORDER.forEach(id => { const t = T[id]; if (t.domain !== last) { o += '<div class="ldom">' + esc(t.domain) + '</div>'; last = t.domain; }
+    o += '<button data-go="learn-' + id + '" class="' + (id === lessonId ? 'on' : '') + '"><span class="dot ' + conf(id) + '"></span>' + esc(t.name) + (st.learned[id] ? '<span class="tick">✓</span>' : '') + '</button>'; });
+  $('lnav').innerHTML = o;
+}
+function drawLesson() { const L = LESSONS[lessonId], svg = $('lsv'); if (!L || !svg) return; try { L.draw(svg, lstep); } catch (e) { console.error(e); }
+  $('lnt').textContent = L.steps[lstep]; $('lsn').textContent = 'Step ' + (lstep + 1) + ' of ' + L.steps.length;
+  $('ldots').innerHTML = L.steps.map((_, i) => '<i class="' + (i <= lstep ? 'on' : '') + '"></i>').join('');
+  $('lprev').disabled = lstep === 0; $('lnext').disabled = lstep === L.steps.length - 1; }
+function renderLesson() {
+  const L = LESSONS[lessonId], t = T[lessonId]; if (!L) return;
+  renderLnav(); lex = 0;
+  const i = LORDER.indexOf(lessonId), nx = LORDER[i + 1];
+  const diag = L.diagram ? '<button class="btn sec" data-diag="' + L.diagram + '">Play with the diagram</button>' : '';
+  $('lesson').innerHTML = '<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="dtag">' + esc(t.domain) + ' · ' + (t.area === 'school' ? 'mostly school level' : 'mostly LSE first-year level') + ' · about ' + L.mins + ' minutes</div><h2 style="margin-top:4px">' + esc(t.name) + '</h2></div>' +
+    '<label class="row small"><input type="checkbox" id="lrn" style="width:22px;height:22px;accent-color:#e0115f"' + (st.learned[lessonId] ? ' checked' : '') + '> Learned</label></div>' +
+    '<p class="lidea">' + L.idea + '</p>' +
+    '<div class="lvis"><div><svg id="lsv" role="img" aria-label="Diagram for ' + esc(t.name) + '"></svg></div><div class="lnar"><div class="dtag" id="lsn"></div><div class="dots" id="ldots"></div><p id="lnt" aria-live="polite"></p>' +
+    '<div class="row"><button class="btn sec" id="lprev">Back</button><button class="btn" id="lnext">Next step</button><button class="btn sec" id="lall">Show all</button></div></div></div>' +
+    '<div class="grid2"><div class="fbox"><h3>Key formulas</h3><ul class="small">' + L.formulas.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul></div>' +
+    '<div class="trap"><h3>Traps to avoid</h3><ul class="small">' + L.traps.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul></div></div>' +
+    '<div class="card" style="margin-top:16px"><h3>Worked example</h3><p>' + esc(L.example.q) + '</p><ol class="exl" id="lex"></ol><div class="row"><button class="btn sec" id="lexn">Show the next line</button><button class="btn sec" id="lexa">Show the full solution</button></div></div>' +
+    '<div class="card lchk"><h3>Check yourself</h3>' + L.check.map((c, ci) => '<p>' + esc(c.q) + '</p>' + c.o.map((o, oi) => '<button class="opt" data-lc="' + ci + '-' + oi + '"><b>' + 'ABCD'[oi] + '.</b> ' + esc(o) + '</button>').join('') + '<div id="lcf' + ci + '" class="small" aria-live="polite"></div>').join('') + '</div>' +
+    '<div class="row">' + diag + '<button class="btn sec" data-drill="' + lessonId + '">Drill this topic</button>' + (nx ? '<button class="btn blue" data-go="learn-' + nx + '">Next lesson: ' + esc(T[nx].name) + '</button>' : '') + '</div>';
+  drawLesson(); exLines();
+}
+function exLines() { const L = LESSONS[lessonId]; $('lex').innerHTML = L.example.steps.slice(0, lex).map(x => '<li>' + esc(x) + '</li>').join(''); $('lexn').disabled = $('lexa').disabled = lex >= L.example.steps.length; }
+$('lesson').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const L = LESSONS[lessonId];
+  if (b.id === 'lnext' && lstep < L.steps.length - 1) { lstep++; drawLesson(); }
+  else if (b.id === 'lprev' && lstep > 0) { lstep--; drawLesson(); }
+  else if (b.id === 'lall') { lstep = L.steps.length - 1; drawLesson(); }
+  else if (b.id === 'lexn') { lex++; exLines(); }
+  else if (b.id === 'lexa') { lex = L.example.steps.length; exLines(); }
+  else if (b.dataset.lc) { const [ci, oi] = b.dataset.lc.split('-').map(Number), c = L.check[ci];
+    b.parentNode.querySelectorAll('[data-lc^="' + ci + '-"]').forEach(x => x.classList.remove('right', 'wrong'));
+    b.classList.add(oi === c.a ? 'right' : 'wrong'); if (oi !== c.a) b.parentNode.querySelector('[data-lc="' + ci + '-' + c.a + '"]').classList.add('right');
+    $('lcf' + ci).innerHTML = '<b style="color:' + (oi === c.a ? 'var(--ok)">Right. ' : 'var(--bad)">Not quite. ') + '</b>' + esc(c.e); }
+  else if (b.dataset.diag) { location.hash = 'concepts'; setTimeout(() => { const el = $(b.dataset.diag); const cw = el && el.closest('.cw'); if (cw) { cw.scrollIntoView({ block: 'start' }); cw.style.outline = '3px solid var(--mag)'; setTimeout(() => cw.style.outline = '', 1500); } }, 60); }
+});
+$('lesson').addEventListener('change', e => { if (e.target.id === 'lrn') { st.learned[lessonId] = e.target.checked; save(); renderLnav(); renderDays(); } });
+let lT; const lObs = new ResizeObserver(() => { if (current !== 'learn') return; clearTimeout(lT); lT = setTimeout(drawLesson, 80); }); lObs.observe($('lesson'));
 
 // ---------- start ----------
 header(); renderDays(); confChips(); renderCheck(); renderNotes();
