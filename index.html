@@ -29,6 +29,7 @@
   --azure:#6C9BFF;      /* Mission France */
   --orchid:#C08CFF;     /* Mission Home Ground */
   --sun:#F2D06B;        /* ISI Paper Predictor */
+  --ruby:#FF5C93;       /* LSE Economics Challenge */
   --mint:#7FB77E;       /* done */
   --disp:'Zilla Slab',Georgia,serif;
   --body:'IBM Plex Sans',system-ui,sans-serif;
@@ -133,6 +134,7 @@ button{font-family:inherit;cursor:pointer}
 .card:hover{background:var(--slate-2);transform:translateY(-2px)}
 .card.isi:hover{border-color:var(--brass)}
 .card.pred:hover{border-color:var(--sun)}
+.card.lse:hover{border-color:var(--ruby)}
 .card.iimb:hover{border-color:var(--marker)}
 .card.econ:hover{border-color:var(--quill)}
 .card.fr:hover{border-color:var(--azure)}
@@ -140,6 +142,7 @@ button{font-family:inherit;cursor:pointer}
 .card .stripe{position:absolute;left:0;top:0;bottom:0;width:4px}
 .card.isi .stripe{background:var(--brass)}
 .card.pred .stripe{background:var(--sun)}
+.card.lse .stripe{background:var(--ruby)}
 .card.iimb .stripe{background:var(--marker)}
 .card.econ .stripe{background:var(--quill)}
 .card.fr .stripe{background:var(--azure)}
@@ -147,6 +150,7 @@ button{font-family:inherit;cursor:pointer}
 .card .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
 .card.isi .kicker{color:var(--brass)}
 .card.pred .kicker{color:var(--sun)}
+.card.lse .kicker{color:var(--ruby)}
 .card.iimb .kicker{color:var(--marker)}
 .card.econ .kicker{color:var(--quill)}
 .card.fr .kicker{color:var(--azure)}
@@ -157,6 +161,7 @@ button{font-family:inherit;cursor:pointer}
 .clock .n{font-size:38px;font-weight:600;line-height:1}
 .card.isi .clock .n{color:var(--brass)}
 .card.pred .clock .n{color:var(--sun)}
+.card.lse .clock .n{color:var(--ruby)}
 .card.iimb .clock .n{color:var(--marker)}
 .card.econ .clock .n{color:var(--quill)}
 .card.fr .clock .n{color:var(--azure)}
@@ -175,6 +180,7 @@ button{font-family:inherit;cursor:pointer}
 }
 .card.isi .enter:hover{background:var(--brass);color:var(--night);border-color:var(--brass)}
 .card.pred .enter:hover{background:var(--sun);color:var(--night);border-color:var(--sun)}
+.card.lse .enter:hover{background:var(--ruby);color:var(--night);border-color:var(--ruby)}
 .card.iimb .enter:hover{background:var(--marker);color:var(--night);border-color:var(--marker)}
 .card.econ .enter:hover{background:var(--quill);color:var(--night);border-color:var(--quill)}
 .card.fr .enter:hover{background:var(--azure);color:var(--night);border-color:var(--azure)}
@@ -212,6 +218,7 @@ footer a:hover{text-decoration:underline}
 .cbtn.on{color:var(--night);font-weight:600}
 .cbtn.on.isi{background:var(--brass);border-color:var(--brass)}
 .cbtn.on.pred{background:var(--sun);border-color:var(--sun)}
+.cbtn.on.lse{background:var(--ruby);border-color:var(--ruby)}
 .cbtn.on.iimb{background:var(--marker);border-color:var(--marker)}
 .cbtn.on.econ{background:var(--quill);border-color:var(--quill)}
 .cbtn.on.fr{background:var(--azure);border-color:var(--azure)}
@@ -274,6 +281,21 @@ footer a:hover{text-decoration:underline}
 
   <!-- ===== the four missions ===== -->
   <section class="missions">
+
+    <article class="card lse">
+      <span class="stripe"></span>
+      <div class="kicker">Mission Econ · LSE Challenge</div>
+      <h3>LSE Economics Challenge</h3>
+      <p class="sub">LSESU Economics Society's online challenge: 50 multiple-choice questions in 90 minutes. Thirteen-day plan, timed sets and a full mock, diagrams to play with, exam-day checklist.</p>
+      <div class="clock"><span class="n" id="cdLse">—</span><span class="u">days to the challenge</span></div>
+      <div class="when">Online · Sat 9 Jan 2027 · micro, macro, statistics, maths</div>
+      <div class="stats" id="statsLse">
+        <div class="stat"><div class="v" id="lseDone">—</div><div class="l">Sessions done</div></div>
+        <div class="stat"><div class="v" id="lseBest">—</div><div class="l">Best timed score</div></div>
+        <div class="stat"><div class="v" id="lseSets">—</div><div class="l">Timed sets taken</div></div>
+      </div>
+      <button class="enter" data-go="lse">Enter LSE Challenge <span class="arw">→</span></button>
+    </article>
 
     <article class="card isi">
       <span class="stripe"></span>
@@ -391,6 +413,7 @@ footer a:hover{text-decoration:underline}
 <div class="console" id="console" role="dialog" aria-label="Mission viewer">
   <div class="cbar">
     <button class="cbtn" id="backBtn">◀ <span class="lbl-long">Mission Control</span><span class="lbl-short" hidden>Hub</span></button>
+    <button class="cbtn" data-go="lse" id="tabLse"><span class="dot" style="background:var(--ruby)"></span>LSE Challenge</button>
     <button class="cbtn" data-go="isi" id="tabIsi"><span class="dot" style="background:var(--brass)"></span>ISI Coach</button>
     <button class="cbtn" data-go="pred" id="tabPred"><span class="dot" style="background:var(--sun)"></span>Predictor</button>
     <button class="cbtn" data-go="iimb" id="tabIimb"><span class="dot" style="background:var(--marker)"></span>Mission 180</button>
@@ -408,6 +431,7 @@ footer a:hover{text-decoration:underline}
 
 /* ---------------- the two missions ---------------- */
 var MISSIONS = {
+  lse : { file:"lse-econ-challenge.html",   label:"LSE Challenge",   exam:"2027-01-09T00:00:00+05:30", tab:"tabLse",  cls:"lse"  },
   isi : { file:"isi-coach.html",            label:"ISI Coach",       exam:"2028-05-14T10:30:00+05:30", tab:"tabIsi",  cls:"isi"  },
   pred: { file:"isi-predictor.html",        label:"Paper Predictor", exam:"2028-05-14T10:30:00+05:30", tab:"tabPred", cls:"pred" },
   iimb: { file:"mission-180-iimb-ds.html",  label:"Mission 180",     exam:"2027-12-11T09:00:00+05:30", tab:"tabIimb", cls:"iimb" },
@@ -451,6 +475,21 @@ function readPred(raw){
     var s = JSON.parse(raw || "null"); if(!s) return out;
     if(s.hit > 0) out.hit = Math.round(s.hit * 100) + "%";
     if(s.checked > 0){ out.chk = s.checked + "/30"; out.right = String(s.right || 0); }
+  }catch(e){}
+  return out;
+}
+function readLse(raw){
+  /* written by lse-econ-challenge.html: done sessions and timed attempts */
+  var out = { done:"—", best:"—", sets:"—" };
+  try{
+    var s = JSON.parse(raw || "null"); if(!s) return out;
+    var d = Object.keys(s.done || {}).filter(function(k){ return s.done[k]; }).length;
+    if(d) out.done = d + "/27";
+    var timed = (Array.isArray(s.attempts) ? s.attempts : []).filter(function(a){ return a && a.mode !== "drill" && a.n > 0; });
+    if(timed.length){
+      out.sets = String(timed.length);
+      out.best = Math.max.apply(null, timed.map(function(a){ return Math.round(100 * a.correct / a.n); })) + "%";
+    }
   }catch(e){}
   return out;
 }
@@ -544,7 +583,7 @@ function readGC(raw){
 
 /* expose for the test harness */
 if (typeof module !== "undefined" && module.exports){
-  module.exports = { daysTo:daysTo, pct:pct, readIsi:readIsi, readPred:readPred, readM180:readM180, readCL:readCL, readFR:readFR, readGC:readGC, MISSIONS:MISSIONS };
+  module.exports = { daysTo:daysTo, pct:pct, readLse:readLse, readIsi:readIsi, readPred:readPred, readM180:readM180, readCL:readCL, readFR:readFR, readGC:readGC, MISSIONS:MISSIONS };
 }
 
 /* ---------------- rendering ---------------- */
@@ -617,6 +656,7 @@ function drawRail(){
 
 function drawClocks(){
   var now = new Date();
+  $("cdLse").textContent  = daysTo(MISSIONS.lse.exam, now).toLocaleString("en-IN");
   $("cdIsi").textContent  = daysTo(MISSIONS.isi.exam, now).toLocaleString("en-IN");
   $("cdPred").textContent = daysTo(MISSIONS.pred.exam, now).toLocaleString("en-IN");
   $("cdIimb").textContent = daysTo(MISSIONS.iimb.exam, now).toLocaleString("en-IN");
@@ -627,6 +667,11 @@ function drawClocks(){
 
 function drawProgress(){
   var g = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  var l = readLse(g("lse-econ-v1"));
+  $("lseDone").textContent = l.done;
+  $("lseBest").textContent = l.best;
+  $("lseSets").textContent = l.sets;
+
   var a = readIsi(g("isiCoachBhavin_v1"));
   $("isiTopics").textContent = a.topics || "—";
   $("isiAcc").textContent    = a.acc;
