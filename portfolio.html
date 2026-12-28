@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Mission Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#4a5060,#a7adbb);--line:light-dark(#d9dce3,#2a303b);--panel:light-dark(#f4f5f8,#161b23);--red:light-dark(#c1121f,#ff5a5f);--blue:light-dark(#0b4f8a,#6fb3f0);--redbg:light-dark(#fde8ea,#3a1418);--bluebg:light-dark(#e6f0fa,#10263c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;font-weight:700;margin:0}
+h1{font-size:clamp(36px,5.2vw,54px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+h3{font-size:21px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(18px,1.6vw,20px)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;align-items:center;padding:6px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 10px;border-radius:6px;font-size:15px}
+nav a:hover{background:var(--panel)}
+nav label{margin-left:auto;flex:none;font-size:14px;display:flex;gap:8px;align-items:center;cursor:pointer;padding:8px}
+@media(max-width:900px){nav{position:static}}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:16px;color:var(--blue);margin-bottom:12px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;border-top:2px solid var(--ink);padding-top:14px}
+@media(max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--red)}
+.facts span{font-size:14px;color:var(--mut);display:block;margin-top:6px}
+figure{margin:0}
+#plate{width:100%;height:auto;display:block}
+#plate text{font-family:Literata,Georgia,serif}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border:1px solid var(--line);border-radius:99px;margin:0 6px 6px 0;color:var(--mut)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:24px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:18px 16px 18px 0;border-top:3px solid var(--blue);margin-right:14px}
+.step:last-child{border-top-color:var(--red)}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{font-size:15px}
+.when{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+.three>div{border-top:2px solid var(--ink);padding-top:10px}
+.three h3{font-size:18px;margin-bottom:6px}
+.gantt{margin-top:18px}
+.gl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.gl span{font-size:15px}
+.tr{position:relative;height:28px;background:var(--panel);border-radius:4px}
+.alt .tr{background:var(--bg)}
+.seg{position:absolute;top:5px;height:18px;border-radius:3px;background:var(--blue)}
+.seg.plan{background:transparent;border:2px dashed var(--blue)}
+.mk{position:absolute;top:2px;width:10px;height:24px;margin-left:-5px;border-radius:2px;background:var(--red)}
+.yrs{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px}
+.yrs div{position:relative;height:22px;font-size:13px;color:var(--mut)}
+.yrs i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.key{font-size:14px;color:var(--mut);margin-top:8px}
+.key b{display:inline-block;width:14px;height:10px;background:var(--blue);margin:0 4px 0 10px;border-radius:2px}
+.key b.m{background:var(--red);width:6px}
+.acts{counter-reset:a;list-style:none;padding:0;margin:16px 0 0}
+.acts li{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,12em);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.acts li{grid-template-columns:2em minmax(0,1fr)}.acts .hrs{grid-column:2}}
+.acts li::before{counter-increment:a;content:counter(a);font-size:24px;font-weight:700;color:var(--red);line-height:1}
+.acts .pos{font-weight:700}
+.acts .org{color:var(--mut);font-size:15px}
+.acts .desc{margin-top:4px}
+.acts .hrs{font-size:14px;color:var(--mut)}
+.cc{font-size:12.5px;color:var(--mut)}
+.cc.over{color:var(--red);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)}
+.card .meta{font-size:14px;color:var(--mut);margin:6px 0 10px}
+.card .status{font-size:14px;font-weight:600;color:var(--blue)}
+.card .status.live{color:var(--red)}
+.card summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue)}
+.card dl{margin:6px 0 0}
+.card dt{font-weight:700;margin-top:12px}
+.card dd{margin:2px 0 0}
+.card .learn dd{font-style:italic}
+.chart{margin:14px 0 4px;background:var(--panel);border-radius:8px;padding:14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:18px;border-radius:3px;background:var(--blue)}
+.bar i.r{background:var(--red)}
+.bar b{text-align:right}
+.calc input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.calc .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.calc .out div{background:var(--bg);border-radius:6px;padding:10px}
+.calc .out b{display:block;font-size:24px}
+.ladder{list-style:none;padding:0;margin:14px 0 0}
+.ladder li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ladder time{font-weight:700;font-size:15px}
+.ladder .lvl{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--bluebg);color:var(--blue);margin-left:6px}
+.ladder .lvl.top{background:var(--redbg);color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.ok{color:var(--blue);font-weight:700}
+.gap{color:var(--red);font-weight:700}
+.tl{list-style:none;padding:0;margin:16px 0 0;border-left:2px solid var(--ink)}
+.tl li{position:relative;padding:0 0 14px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.tl li.next::before{background:var(--bg);border:2px solid var(--red)}
+.tl time{font-weight:700;display:block;font-size:15px}
+footer{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+<button type="button" id="mcBack" style="min-height:40px;padding:6px 12px;font-size:14px;margin-right:6px">◀ Mission Control</button><a href="#thread">Through-line</a><a href="#academics">Academics</a><a href="#activities">Activities</a><a href="#work">Case studies</a><a href="#swimming">Swimming</a><a href="#guitar">Guitar</a><a href="#character">Character</a><a href="#timeline">Timeline</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+<div>
+<div class="kicker">Application portfolio · December 2026</div>
+<h1>Bhavin Maheshwari</h1>
+<p class="lead" style="margin-top:14px">A commerce student who builds with data and tests the numbers he is given. He builds the technology of a live career-guidance platform, co-wrote an open method for testing AI vendors' claims, swims for his school, and has studied the guitar for five years.</p>
+<p class="mut">ISC Commerce with Economics and Core Mathematics, VIBGYOR High, Bengaluru. Technology lead at planetAI LLP, a DPIIT-recognised startup.</p>
+<div class="facts">
+<div><b>2</b><span>live products he builds</span></div>
+<div><b>2</b><span>papers co-written, one accepted</span></div>
+<div><b>3</b><span>CISCE swimming selections, 2025–26</span></div>
+<div><b>5 yrs</b><span>of guitar study</span></div>
+</div>
+</div>
+<figure>
+<svg id="plate" viewBox="0 0 640 430" role="img" aria-labelledby="plt">
+<title id="plt">From a commerce ledger to statistical models: a rising curve through his work, from Core Mathematics to the ISI test in 2028</title>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--blue)" stop-opacity=".9"/><stop offset="1" stop-color="var(--red)"/></linearGradient></defs>
+<g stroke="var(--line)" stroke-width="1.2">
+<line x1="20" y1="70" x2="230" y2="70"/><line x1="20" y1="110" x2="230" y2="110"/><line x1="20" y1="150" x2="230" y2="150"/><line x1="20" y1="190" x2="230" y2="190"/><line x1="20" y1="230" x2="230" y2="230"/><line x1="20" y1="270" x2="230" y2="270"/><line x1="20" y1="310" x2="230" y2="310"/><line x1="20" y1="350" x2="230" y2="350"/>
+<line x1="150" y1="50" x2="150" y2="370"/><line x1="230" y1="50" x2="230" y2="370"/>
+</g>
+<g fill="var(--mut)" font-size="17">
+<text x="24" y="62">Ledger</text><text x="158" y="62">₹</text>
+<text x="24" y="102">Sales</text><text x="170" y="102">12,400</text>
+<text x="24" y="142">Costs</text><text x="176" y="142">9,150</text>
+<text x="24" y="182">Margin</text><text x="176" y="182">3,250</text>
+<text x="24" y="222">Fee at ₹2,000</text><text x="196" y="222">?</text>
+</g>
+<g stroke="var(--line)" stroke-width="1.2"><line x1="250" y1="390" x2="620" y2="390"/><line x1="250" y1="390" x2="250" y2="40"/></g>
+<text x="612" y="414" text-anchor="end" font-size="16" fill="var(--mut)">2026 → 2028</text>
+<path d="M150 350 C 240 345, 270 330, 300 318 S 380 260, 410 240 S 480 180, 510 150 S 580 80, 600 62" fill="none" stroke="url(#g)" stroke-width="4"/>
+<g font-size="19" fill="var(--ink)">
+<circle cx="300" cy="318" r="8" fill="var(--blue)"/><line x1="300" y1="318" x2="300" y2="372" stroke="var(--blue)"/><text x="306" y="372">Core Maths</text>
+<circle cx="365" cy="280" r="8" fill="var(--blue)"/><line x1="365" y1="280" x2="420" y2="330" stroke="var(--blue)"/><text x="424" y="338">Econometrics, Ashoka</text>
+<circle cx="440" cy="214" r="8" fill="var(--blue)"/><line x1="440" y1="214" x2="300" y2="214" stroke="var(--blue)"/><text x="262" y="208">DISHA scoring</text>
+<circle cx="510" cy="150" r="8" fill="var(--blue)"/><line x1="510" y1="150" x2="370" y2="132" stroke="var(--blue)"/><text x="300" y="126">Assay audits</text>
+<circle cx="600" cy="62" r="10" fill="var(--bg)" stroke="var(--red)" stroke-width="4"/><line x1="600" y1="62" x2="510" y2="62" stroke="var(--red)"/><text x="360" y="68" fill="var(--red)" font-weight="700">ISI test, 2028</text>
+</g>
+</svg>
+</figure>
+</div></header>
+
+<section class="band" id="thread"><div class="wrap">
+<h2>From commerce towards statistics</h2>
+<p class="lead">His record moves from commerce towards measurement: harder mathematics, a university econometrics course, and two projects about whether numbers can be trusted.</p>
+<div class="steps">
+<div class="step"><span class="when">2026–27, ISC</span><h3>Kept the harder maths</h3><p>Chose Core Mathematics over Applied Mathematics alongside Economics in the commerce stream.</p></div>
+<div class="step"><span class="when">Summer 2026</span><h3>Met causation</h3><p>Ashoka University's Econometrics: Data, Models and Decisions: how to tell what causes what from data.</p></div>
+<div class="step"><span class="when">2026</span><h3>Scored people fairly</h3><p>Building DISHA's 5-D assessment raised a measurement problem: what makes a student's score trustworthy?</p></div>
+<div class="step"><span class="when">Sep 2026 on</span><h3>Checked other people's numbers</h3><p>Assay showed that a vendor's true figure can flip sign when one setting changes.</p></div>
+<div class="step"><span class="when">Next</span><h3>Formal training</h3><p>Statistics and mathematics at ISI, CMI, IIM Bangalore's UG programme or a university abroad.</p></div>
+</div>
+<h3 style="margin-top:34px">Commitment over time</h3>
+<p class="small mut">Each bar runs from the first record to now. Red marks are competitions, performances or submissions.</p>
+<div class="gantt" id="gantt"></div>
+</div></section>
+
+<section class="band alt" id="academics"><div class="wrap">
+<h2>Academics: the harder route inside a commerce stream</h2>
+<div class="three">
+<div><h3>School curriculum</h3>
+<p>ISC, VIBGYOR High, Bengaluru. Commerce stream with Economics and Core Mathematics, chosen over Applied Mathematics.</p>
+</div>
+<div><h3>Beyond school</h3>
+<p><b>Econometrics: Data, Models and Decisions</b>, Ashoka Horizons Achievers Programme, Ashoka University, summer 2026. Certificate of completion.</p>
+<p><b>Generative AI for Students: Ethics and Academic Integrity</b>, University of Glasgow on Coursera, 31 May 2026. <a href="https://coursera.org/verify/XGFF05N781XZ">Verify certificate</a></p>
+<p><b>Summer Program</b>, Vidyashilp University, 4–9 May 2026.</p>
+</div>
+<div><h3>Competitions and targets</h3>
+<p><b>ACUMO Finathon 2.0</b>, a national finance contest with finals at IIM Bangalore. Round 1 on 1 November 2026.</p>
+<p><b>LSESU Economics Challenge</b>, online round on 9 January 2027. <b>Harvard International Economics Essay Contest</b> 2026–27, entry in progress.</p>
+<p><b>Aiming for</b> the ISI Admission Test (May 2028), CMI and IIM Bangalore UG.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="activities"><div class="wrap">
+<h2>Activities, ranked as he would list them</h2>
+<p>Written in the Common App format: a position of up to 50 characters, an organisation of up to 100, and a description of up to 150.</p>
+<ol class="acts" id="acts"></ol>
+</div></section>
+
+<section class="band alt" id="work"><div class="wrap">
+<h2>Case studies: the depth behind the top activities</h2>
+<p>Each gives the problem, what Bhavin did himself, what came of it and what he took from it.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="swimming"><div class="wrap two">
+<div>
+<h2>Swimming: picked for the school team and sent to three CISCE meets</h2>
+<p>He won a place on the VIBGYOR High swimming team through tryouts in July 2025. Since then the school has chosen him to represent it at three CISCE schools' meets and an inter-school competition.</p>
+<p>Before the August 2026 regional meet, the squad trained at 6:30 am, Monday to Friday, for nearly three weeks, during his Class 11 term.</p>
+</div>
+<div><ul class="ladder" id="ladder"></ul></div>
+</div></section>
+
+<section class="band alt" id="guitar"><div class="wrap two">
+<div>
+<h2>Guitar: five years of lessons, now working through graded exams</h2>
+<p>He started acoustic guitar lessons at the Trishan School of Music, Art and Dance in Bengaluru in December 2021, first online and then in person, and has kept going for five years. In 2025 and 2026 he moved on to Trinity College London's graded acoustic guitar pieces, Grades 3 to 5.</p>
+</div>
+<div><div class="gantt" id="gtr"></div></div>
+</div></section>
+
+<section class="band" id="character"><div class="wrap">
+<h2>Character, shown by what he did</h2>
+
+<div class="three">
+<div><h3>Initiative</h3><p>In October 2026 he wrote to his principal himself, asking to pilot DISHA with Class 9–12 students and offering to demonstrate it.</p></div>
+<div><h3>Discipline</h3><p>Early-morning squad training before the CISCE regional meet, in the same year as Class 11, two products and two research submissions.</p></div>
+<div><h3>Fairness with evidence</h3><p>Assay's first finding is that vendors are rarely lying: most claims hold at the setting quoted. It reports the claims that hold as plainly as the ones that fail.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="timeline"><div class="wrap">
+<h2>Timeline</h2>
+<ul class="tl" id="tl"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap small mut">
+<p>Bhavin Maheshwari · <a href="https://www.linkedin.com/in/bhavin-maheshwari-244961409">LinkedIn</a> · <a href="https://dishacareerlab.com">dishacareerlab.com</a> · <a href="https://world-of-ai.co.in/assay.html">Assay</a></p>
+<p>Prepared December 2026. Results and dates are as of 28 December 2026.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const S={measure:'Statistics and measurement',econ:'Economics and policy',code:'Building software',write:'Research writing',lead:'Product and outreach',ethics:'Responsible AI'};
+const ACT=[
+['Co-founder and technology lead','DISHA Career Lab, planetAI LLP','Built browser-based 5-D career assessment for Class 8–12 students; site live with sign-in and reports. Pitched a pilot to my school.','11','2026 to now'],
+['Lead author, white paper; audit reports','Assay, World of AI (planetAI LLP)','Open tool testing AI vendors\' launch claims against public data. Found claims often reverse when one setting changes. Paper on Zenodo.','11','Sep 2026 to now'],
+['Swimmer, school team','VIBGYOR High swimming team','Picked via tryouts. Represented school at CISCE swim meets in 2025 and 2026, the Aug 2026 regional meet, and the VIVA 17 inter-school meet.','10, 11','2025 to now'],
+['Lead author and co-author','Research papers with Pawan Maheshwari','Lead author: AI and Law abstract, Hamburg 2027 (under review). Co-author: SASE 2027 paper, Glasgow (accepted).','11','Nov–Dec 2026'],
+['Student, acoustic guitar','Trishan School of Music, Art and Dance','Five years of lessons; now preparing Trinity College London graded pieces, Grades 3–5.','6–11','Dec 2021 to now'],
+['Team member, two-person team','Policy Hackathon 2027 (Govt of Assam)','Proposed a land-parcel history service with consent-based access under India\'s data protection law. First-round summary submitted.','11','Dec 2026'],
+['Participant','Economics and finance competitions','ACUMO Finathon 2.0 national finance contest (Round 1, Nov 2026); LSESU Economics Challenge (Jan 2027); Harvard economics essay contest.','11','2026–27'],
+['Summer student, econometrics','Ashoka Horizons Achievers Programme','Econometrics: Data, Models and Decisions at Ashoka University. Learned to separate correlation from causation in data. Certificate.','10–11','Summer 2026']
+];
+const C=[
+{id:'disha',title:'DISHA Career Lab',role:'Co-founder and technology lead',when:'2026 to now',status:'Live at dishacareerlab.com',live:1,skills:['code','lead','measure','ethics'],
+line:'A career-guidance platform that maps a Class 8–12 student\'s profile to streams and courses.',
+problem:'Students choosing a stream after Class 10 usually get one counselling session and a guess. In his own words, many of his classmates were "in the same place I was".',
+part:'Leads the technology: assessments that run in the browser, a privacy-first design that keeps student data on the device where possible, and recommendations that map a 5-D profile (aptitude, personality, interest, values and context) to streams, courses and next steps. In October 2026 he wrote to his principal himself, asking to run a small pilot with Class 9–12 students and offering to demonstrate it.',
+result:'The platform is live with sign-in, reports and payments. In December 2026 planetAI entered DISHA for Startup India\'s International Events 2027 delegation.',
+learned:'Scoring a person is a measurement problem: every score needs a reason the student can understand.',
+ev:[['dishacareerlab.com','https://dishacareerlab.com']],},
+{id:'assay',title:'Assay: checking AI vendors\' claims',role:'Lead author of the white paper; prepares the audit reports',when:'September 2026 to now',status:'Live, checks each new model release',live:1,skills:['measure','code','write','ethics'],chart:'assay',
+line:'An open tool that tests launch claims such as "40% cheaper" against independent measurements.',
+problem:'AI companies announce new models with headline numbers. Buyers cannot tell whether a number holds for the way they will use the model.',
+part:'For each claim, Assay finds the setting it depends on (model version, reasoning effort, comparison model, pricing unit, benchmark version), checks it against public measurements and gives a verdict on a scale from "Hallmarked" (it held) to "Fool\'s gold" (it did not). He is lead author of the white paper Reading Between the Release Notes (2026).',
+result:'Most claims hold at the exact setting the vendor quoted, and fail when that setting changes. In the September 2026 audit, all four cost savings re-tested at maximum reasoning effort reversed. The paper calls this "hidden marketing": a true number shown without its condition.',
+learned:'A true number can still mislead when the condition behind it is left out.',
+ev:[['White paper on Zenodo','https://doi.org/10.5281/zenodo.23051176'],['Assay public ledger','https://world-of-ai.co.in/assay.html']],},
+{id:'hamburg',title:'The Claim and Its Conditions',role:'Lead author, with Pawan Maheshwari',when:'Submitted 18 Dec 2026',status:'Under review',skills:['write','measure','ethics'],
+line:'What legal AI benchmarks certify, and what they leave to human judgment.',
+problem:'Courts, law firms and agencies are adopting AI models based on vendor claims and benchmark rankings they cannot test themselves.',
+part:'Argues that a benchmark result is a conditional statement. Uses the GPT-4 bar exam debate: the same model sits near the 90th percentile or near the 48th, depending on which test-takers it is compared with. Proposes a disclosure checklist for buyers and re-testing tied to each model release.',
+result:'Extended abstract submitted to AI and Law: Frontiers, Foundations and Futures (Max Planck Institute and Bucerius Law School, Hamburg, 30 June to 1 July 2027). Decision pending.',
+learned:'Who you compare against is part of the answer.',
+ev:[],},
+{id:'sase',title:'The Architecture of Legitimacy',role:'Co-author',when:'Submitted 1 Nov 2026',status:'Accepted, SASE 2027, Glasgow',live:1,skills:['write','econ'],
+line:'A paper for the mini-conference on illegal markets and their legal frontiers.',
+problem:'Part of the Society for the Advancement of Socio-Economics 2027 conference, mini-conference MC07: Illegal Markets and Their Legal Frontiers.',
+part:'Co-author of the paper with Pawan Maheshwari.',
+result:'Abstract accepted for SASE 2027 in Glasgow (announced 2 December 2026), with a virtual presentation option.',
+learned:'',ev:[],},
+{id:'hack',title:'Land records as public rails',role:'Team member, two-person team with Pawan Maheshwari',when:'December 2026',status:'First summary submitted',skills:['econ','write','ethics'],
+line:'Policy Hackathon 2027 entry on the Government of Assam\'s land records problem statement.',
+problem:'Land ownership records are hard for citizens to trace over time, and opening them up raises privacy and liability questions.',
+part:'Proposes a "Time Machine" service that shows one land parcel\'s history as a single timeline, with access rules built on India\'s data protection law (DPDP Act) and consent safeguards.',
+result:'Two-page executive summary submitted for the first round.',
+learned:'',ev:[],},
+];
+const A=[{order:['assay','disha','hamburg','hack','sase']}];
+const SW=[
+['Jul 2025','Selected for the school swimming team through tryouts','School'],
+['11–13 Jul 2025','CISCE Swimming Competition 2025','CISCE'],
+['20 Nov 2025','VIVA 17 Inter-School Swimming Competition','Inter-school'],
+['Jul 2026','CISCE Sports and Games Swimming Competition 2026','CISCE'],
+['2–4 Aug 2026','CISCE Swimming Regional Competition 2026, Bannerghatta','Regional',1]
+];
+const T=[
+['Dec 2021','Starts guitar lessons at Trishan School of Music, Art and Dance'],
+['Jul 2025','Selected for the school swimming team; CISCE meet'],
+['Nov 2025','VIVA 17 inter-school swimming meet'],
+['May 2026','Vidyashilp University summer program; Glasgow AI ethics course completed'],
+['Summer 2026','Econometrics at Ashoka; two CISCE swimming meets'],
+['Sep 2026','First Assay audit of four model releases'],
+['18 Oct 2026','Asks his principal to pilot DISHA with Class 9–12 students'],
+['1 Nov 2026','SASE 2027 abstract submitted (accepted 2 Dec); Finathon Round 1'],
+['18 Dec 2026','Hamburg AI and Law extended abstract submitted as lead author'],
+['Dec 2026','Policy Hackathon 2027 summary submitted'],
+['9 Jan 2027','LSESU Economics Challenge',1],
+['2027','SASE 2027 presentation, Glasgow (virtual option)',1],
+['May 2028','ISI Admission Test',1]
+];
+const m=(y,mo)=>(y-2021)*12+(mo-7);const span=m(2028,6);const pc=v=>(v/span*100).toFixed(2)+'%';
+const G=[
+['Guitar',[[m(2021,12),m(2026,12)]],[m(2022,1)],[]],
+['Swimming',[[m(2025,7),m(2026,12)]],[m(2025,7),m(2025,11),m(2026,7),m(2026,8)],[]],
+['Maths and economics',[[m(2026,4),m(2026,12)]],[m(2026,11),m(2027,1)],[]],
+['Products',[[m(2026,6),m(2026,12)]],[m(2026,10)],[]],
+['Research and policy',[[m(2026,11),m(2026,12)]],[m(2026,11),m(2026,12)],[]]
+];
+const gantt=(rows,keyText)=>`${rows.map(r=>`<div class="gl"><span>${r[0]}</span><div class="tr">${r[1].map(s=>`<i class="seg" style="left:${pc(s[0])};width:${pc(s[1]-s[0]+1)}"></i>`).join('')}${r[3].map(s=>`<i class="seg plan" style="left:${pc(s[0])};width:${pc(s[1]-s[0])}"></i>`).join('')}${r[2].map(x=>`<i class="mk" style="left:${pc(x+.5)}"></i>`).join('')}</div></div>`).join('')}
+<div class="yrs"><span></span><div>${[2022,2023,2024,2025,2026,2027,2028].map(y=>`<i style="left:${pc(m(y,1))}">${y}</i>`).join('')}</div></div>
+<div class="key"><b></b>active<b class="m"></b>${keyText}</div>`;
+$('gantt').innerHTML=gantt(G,'competition, performance or submission');
+$('gtr').innerHTML='<p class="small mut" style="margin:0 0 6px">Guitar study, December 2021 to now</p>'+gantt([['Lessons',[[m(2021,12),m(2026,12)]],[m(2022,1)],[]],['Trinity graded pieces',[[m(2025,7),m(2026,12)]],[],[]]],'recorded performance, January 2022');
+$('ladder').innerHTML=SW.map(s=>`<li><time>${s[0]}</time><div>${s[1]}<span class="lvl${s[3]?' top':''}">${s[2]}</span></div></li>`).join('');
+$('acts').innerHTML=ACT.map(a=>{const c=[a[0].length,a[1].length,a[2].length],o=[50,100,150];return `<li><div><div class="pos">${a[0]}</div><div class="org">${a[1]}</div><div class="desc">${a[2]}</div></div><div class="hrs">Grade ${a[3]}<br>${a[4]}</div></li>`}).join('');
+$('tl').innerHTML=T.map(t=>`<li${t[2]?' class="next"':''}><time>${t[0]}</time>${t[1]}</li>`).join('');
+const fee=a=>a<=2000?[0,0]:[Math.min(a*0.004,300),Math.min((a-2000)*0.004,300)];
+const rs=n=>'₹'+(n<10?n.toFixed(2):Math.round(n).toLocaleString('en-IN'));
+const charts={
+assay:()=>`<div class="chart"><div class="small"><b>One claim, two settings.</b> November 2026: "22% fewer output tokens"</div>
+<div class="bar"><span>High effort (vendor's)</span><i style="width:44%;margin-left:6%"></i><b>−22%</b></div>
+<div class="bar"><span>Maximum effort</span><i class="r" style="width:42%;margin-left:50%"></i><b>+21%</b></div>
+<div class="small mut">Change in output tokens against the previous model. Left of centre is fewer.</div></div>`,
+isi:()=>`<div class="chart"><div class="small"><b>Share of 2024–25 questions covered</b></div>
+<div class="bar"><span>Model's top 19 topics</span><i class="r" style="width:86.8%"></i><b>86.8%</b></div>
+<div class="bar"><span>Random 19 topics</span><i style="width:74%"></i><b>74%</b></div></div>`,
+notch:()=>`<div class="chart calc"><label for="amt" class="small"><b>Payment amount: <span id="amtv">₹2,001</span></b></label>
+<input type="range" id="amt" min="500" max="10000" step="1" value="2001">
+<div class="out"><div><span class="small">Fee on the whole amount</span><b id="f1" style="color:var(--red)"></b></div><div><span class="small">Fee above ₹2,000 only</span><b id="f2" style="color:var(--blue)"></b></div></div>
+<div class="small mut">0.4% merchant fee as announced for payments above ₹2,000, capped at ₹300. The rollout has been deferred.</div></div>`
+};
+const card=c=>`<article class="card">
+<h3>${c.title}</h3>
+<div class="meta">${c.role} · ${c.when}</div>
+<div class="status${c.live?' live':''}">${c.status}</div>
+<p style="margin-top:8px">${c.line}</p>
+${c.chart?charts[c.chart]():''}
+<div>${c.skills.map(s=>`<span class="tag">${S[s]}</span>`).join('')}</div>
+<details${c.id==='disha'||c.id==='assay'?' open':''}><summary>Full case</summary>
+<dl><dt>Problem</dt><dd>${c.problem}</dd><dt>His part</dt><dd>${c.part}</dd><dt>Result</dt><dd>${c.result}</dd>
+${c.ev.length?`<dt>Evidence</dt><dd>${c.ev.map(e=>`<a href="${e[1]}">${e[0]}</a>`).join(' · ')}</dd>`:''}</dl>
+</details>
+</article>`;
+const draw=()=>{
+const a=A[0];
+$('cards').innerHTML=a.order.map(id=>C.find(c=>c.id===id)).map(card).join('');
+const r=$('amt');if(r){const u=()=>{const v=+r.value,f=fee(v);$('amtv').textContent='₹'+v.toLocaleString('en-IN');$('f1').textContent=rs(f[0]);$('f2').textContent=rs(f[1])};r.addEventListener('input',u);u()}
+};
+draw();
+const mb=$('mcBack');if(window.parent===window){mb.remove()}else{mb.addEventListener('click',()=>{try{window.parent.postMessage({type:'mc:back'},'*')}catch(e){}})}
+}
+</script>
+</body>
+</html>

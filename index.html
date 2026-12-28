@@ -31,6 +31,7 @@
   --sun:#F2D06B;        /* ISI Paper Predictor */
   --ruby:#FF5C93;       /* LSE Economics Challenge */
   --mint:#7FB77E;       /* done */
+  --chalk:#9CC9F0;      /* Portfolio */
   --disp:'Zilla Slab',Georgia,serif;
   --body:'IBM Plex Sans',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
@@ -139,6 +140,7 @@ button{font-family:inherit;cursor:pointer}
 .card.econ:hover{border-color:var(--quill)}
 .card.fr:hover{border-color:var(--azure)}
 .card.gc:hover{border-color:var(--orchid)}
+.card.pf:hover{border-color:var(--chalk)}
 .card .stripe{position:absolute;left:0;top:0;bottom:0;width:4px}
 .card.isi .stripe{background:var(--brass)}
 .card.pred .stripe{background:var(--sun)}
@@ -147,6 +149,7 @@ button{font-family:inherit;cursor:pointer}
 .card.econ .stripe{background:var(--quill)}
 .card.fr .stripe{background:var(--azure)}
 .card.gc .stripe{background:var(--orchid)}
+.card.pf .stripe{background:var(--chalk)}
 .card .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
 .card.isi .kicker{color:var(--brass)}
 .card.pred .kicker{color:var(--sun)}
@@ -155,6 +158,7 @@ button{font-family:inherit;cursor:pointer}
 .card.econ .kicker{color:var(--quill)}
 .card.fr .kicker{color:var(--azure)}
 .card.gc .kicker{color:var(--orchid)}
+.card.pf .kicker{color:var(--chalk)}
 .card h3{font-family:var(--disp);font-weight:700;font-size:27px;margin:8px 0 2px;letter-spacing:-.01em}
 .card .sub{color:var(--paper-dim);font-size:14px;min-height:42px}
 .clock{display:flex;align-items:baseline;gap:9px;margin:16px 0 4px;font-family:var(--mono)}
@@ -185,6 +189,7 @@ button{font-family:inherit;cursor:pointer}
 .card.econ .enter:hover{background:var(--quill);color:var(--night);border-color:var(--quill)}
 .card.fr .enter:hover{background:var(--azure);color:var(--night);border-color:var(--azure)}
 .card.gc .enter:hover{background:var(--orchid);color:var(--night);border-color:var(--orchid)}
+.card.pf .enter:hover{background:var(--chalk);color:var(--night);border-color:var(--chalk)}
 .enter .arw{font-family:var(--mono);transition:transform .16s}
 .enter:hover .arw{transform:translateX(3px)}
 
@@ -223,6 +228,7 @@ footer a:hover{text-decoration:underline}
 .cbtn.on.econ{background:var(--quill);border-color:var(--quill)}
 .cbtn.on.fr{background:var(--azure);border-color:var(--azure)}
 .cbtn.on.gc{background:var(--orchid);border-color:var(--orchid)}
+.cbtn.on.pf{background:var(--chalk);border-color:var(--chalk)}
 .cbar .spacer{flex:1}
 .console iframe{flex:1;width:100%;border:0;background:#fff}
 @media (max-width:560px){.cbtn{padding:7px 10px;font-size:11px}.cbar .lbl-long{display:none}}
@@ -387,6 +393,20 @@ footer a:hover{text-decoration:underline}
       <button class="enter" data-go="gc">Enter Home Ground <span class="arw">→</span></button>
     </article>
 
+    <article class="card pf">
+      <span class="stripe"></span>
+      <div class="kicker">Portfolio · applications</div>
+      <h3>Bhavin's portfolio</h3>
+      <p class="sub">The work behind every application: DISHA and Assay as case studies, two research papers, an activities list in Common App format, swimming and guitar.</p>
+      <div class="when">For interviews, scholarships and university applications</div>
+      <div class="stats">
+        <div class="stat"><div class="v">2</div><div class="l">Live products</div></div>
+        <div class="stat"><div class="v">2</div><div class="l">Papers</div></div>
+        <div class="stat"><div class="v">5 yrs</div><div class="l">Guitar</div></div>
+      </div>
+      <button class="enter" data-go="pf">Open the portfolio <span class="arw">→</span></button>
+    </article>
+
   </section>
 
   <!-- ===== shared core ===== -->
@@ -420,6 +440,7 @@ footer a:hover{text-decoration:underline}
     <button class="cbtn" data-go="econ" id="tabEcon"><span class="dot" style="background:var(--quill)"></span>Curve &amp; Ledger</button>
     <button class="cbtn" data-go="fr" id="tabFr"><span class="dot" style="background:var(--azure)"></span>France</button>
     <button class="cbtn" data-go="gc" id="tabGc"><span class="dot" style="background:var(--orchid)"></span>Home Ground</button>
+    <button class="cbtn" data-go="pf" id="tabPf"><span class="dot" style="background:var(--chalk)"></span>Portfolio</button>
     <span class="spacer"></span>
     <a class="cbtn" id="newTab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
   </div>
@@ -437,7 +458,8 @@ var MISSIONS = {
   iimb: { file:"mission-180-iimb-ds.html",  label:"Mission 180",     exam:"2027-12-11T09:00:00+05:30", tab:"tabIimb", cls:"iimb" },
   econ: { file:"curve-and-ledger.html",     label:"Curve & Ledger",  exam:"2027-12-11T09:00:00+05:30", tab:"tabEcon", cls:"econ" },
   fr  : { file:"france-track.html",         label:"Mission France",  exam:"2027-10-15T09:00:00+02:00", tab:"tabFr",   cls:"fr"   },
-  gc  : { file:"india-campus.html",         label:"Mission Home Ground", exam:"2027-10-23T09:00:00+05:30", tab:"tabGc", cls:"gc" }
+  gc  : { file:"india-campus.html",         label:"Mission Home Ground", exam:"2027-10-23T09:00:00+05:30", tab:"tabGc", cls:"gc" },
+  pf  : { file:"portfolio.html",            label:"Portfolio",       exam:null, tab:"tabPf", cls:"pf" }
 };
 
 /* rail anchors — start of Class 11 through the last exam */
