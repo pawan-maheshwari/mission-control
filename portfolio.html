@@ -92,9 +92,21 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .card .status.live{color:var(--red)}
 .card summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue)}
 .card dl{margin:6px 0 0}
+.card ul.own{margin:4px 0 0;padding-left:20px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.nums div{border-left:3px solid var(--red);padding:2px 0 2px 10px}
+.nums b{display:block;font-size:20px}
+.nums span{font-size:13px;color:var(--mut)}
+.paps{display:grid;gap:18px;margin-top:18px}
+.pap{border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.pap h3{margin:0 0 4px}
+.pap .meta{font-size:14px;color:var(--mut)}
+.pap .status{font-size:14px;font-weight:600;color:var(--blue);margin:6px 0}
 .card dt{font-weight:700;margin-top:12px}
 .card dd{margin:2px 0 0}
 .card .learn dd{font-style:italic}
+.lensnote{background:var(--bg);border-radius:10px;padding:16px 18px}
+.lensnote ol{margin:6px 0 0;padding-left:20px}
 .chart{margin:14px 0 4px;background:var(--panel);border-radius:8px;padding:14px}
 .bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
 .bar i{display:block;height:18px;border-radius:3px;background:var(--blue)}
@@ -129,7 +141,7 @@ footer{border-top:1px solid var(--line)}
 <body>
 
 <nav aria-label="Sections"><div class="wrap">
-<button type="button" id="mcBack" style="min-height:40px;padding:6px 12px;font-size:14px;margin-right:6px">◀ Mission Control</button><a href="#thread">Through-line</a><a href="#academics">Academics</a><a href="#activities">Activities</a><a href="#work">Case studies</a><a href="#swimming">Swimming</a><a href="#guitar">Guitar</a><a href="#character">Character</a><a href="#timeline">Timeline</a>
+<button type="button" id="mcBack" style="min-height:40px;padding:6px 12px;font-size:14px;margin-right:6px">◀ Mission Control</button><a href="#thread">Through-line</a><a href="#academics">Academics</a><a href="#activities">Activities</a><a href="#work">Case studies</a><a href="#papers">Research</a><a href="#swimming">Swimming</a><a href="#guitar">Guitar</a><a href="#character">Character</a><a href="#timeline">Timeline</a>
 </div></nav>
 
 <header class="band"><div class="wrap hero">
@@ -220,7 +232,13 @@ footer{border-top:1px solid var(--line)}
 <div class="cards" id="cards"></div>
 </div></section>
 
-<section class="band" id="swimming"><div class="wrap two">
+<section class="band" id="papers"><div class="wrap">
+<h2>Research: what each paper argues</h2>
+<p>Three papers written with Pawan Maheshwari, each with its venue, status and Bhavin's named role.</p>
+<div class="paps" id="paps"></div>
+</div></section>
+
+<section class="band alt" id="swimming"><div class="wrap two">
 <div>
 <h2>Swimming: picked for the school team and sent to three CISCE meets</h2>
 <p>He won a place on the VIBGYOR High swimming team through tryouts in July 2025. Since then the school has chosen him to represent it at three CISCE schools' meets and an inter-school competition.</p>
@@ -229,7 +247,7 @@ footer{border-top:1px solid var(--line)}
 <div><ul class="ladder" id="ladder"></ul></div>
 </div></section>
 
-<section class="band alt" id="guitar"><div class="wrap two">
+<section class="band" id="guitar"><div class="wrap two">
 <div>
 <h2>Guitar: five years of lessons, now working through graded exams</h2>
 <p>He started acoustic guitar lessons at the Trishan School of Music, Art and Dance in Bengaluru in December 2021, first online and then in person, and has kept going for five years. In 2025 and 2026 he moved on to Trinity College London's graded acoustic guitar pieces, Grades 3 to 5.</p>
@@ -237,7 +255,7 @@ footer{border-top:1px solid var(--line)}
 <div><div class="gantt" id="gtr"></div></div>
 </div></section>
 
-<section class="band" id="character"><div class="wrap">
+<section class="band alt" id="character"><div class="wrap">
 <h2>Character, shown by what he did</h2>
 
 <div class="three">
@@ -247,12 +265,12 @@ footer{border-top:1px solid var(--line)}
 </div>
 </div></section>
 
-<section class="band alt" id="timeline"><div class="wrap">
+<section class="band" id="timeline"><div class="wrap">
 <h2>Timeline</h2>
 <ul class="tl" id="tl"></ul>
 </div></section>
 
-<footer class="band"><div class="wrap small mut">
+<footer class="band alt"><div class="wrap small mut">
 <p>Bhavin Maheshwari · <a href="https://www.linkedin.com/in/bhavin-maheshwari-244961409">LinkedIn</a> · <a href="https://dishacareerlab.com">dishacareerlab.com</a> · <a href="https://world-of-ai.co.in/assay.html">Assay</a></p>
 <p>Prepared December 2026. Results and dates are as of 28 December 2026.</p>
 </div></footer>
@@ -262,7 +280,7 @@ footer{border-top:1px solid var(--line)}
 const $=i=>document.getElementById(i);
 const S={measure:'Statistics and measurement',econ:'Economics and policy',code:'Building software',write:'Research writing',lead:'Product and outreach',ethics:'Responsible AI'};
 const ACT=[
-['Co-founder and technology lead','DISHA Career Lab, planetAI LLP','Built browser-based 5-D career assessment for Class 8–12 students; site live with sign-in and reports. Pitched a pilot to my school.','11','2026 to now'],
+['Co-founder and technology lead','DISHA Career Lab, planetAI LLP','Lead the technology of a browser-based 5-D career assessment for Class 8–12 students; live with sign-in and reports. Pitched a pilot to my school.','11','2026 to now'],
 ['Lead author, white paper; audit reports','Assay, World of AI (planetAI LLP)','Open tool testing AI vendors\' launch claims against public data. Found claims often reverse when one setting changes. Paper on Zenodo.','11','Sep 2026 to now'],
 ['Swimmer, school team','VIBGYOR High swimming team','Picked via tryouts. Represented school at CISCE swim meets in 2025 and 2026, the Aug 2026 regional meet, and the VIVA 17 inter-school meet.','10, 11','2025 to now'],
 ['Lead author and co-author','Research papers with Pawan Maheshwari','Lead author: AI and Law abstract, Hamburg 2027 (under review). Co-author: SASE 2027 paper, Glasgow (accepted).','11','Nov–Dec 2026'],
@@ -277,36 +295,50 @@ line:'A career-guidance platform that maps a Class 8–12 student\'s profile to 
 problem:'Students choosing a stream after Class 10 usually get one counselling session and a guess. In his own words, many of his classmates were "in the same place I was".',
 part:'Leads the technology: assessments that run in the browser, a privacy-first design that keeps student data on the device where possible, and recommendations that map a 5-D profile (aptitude, personality, interest, values and context) to streams, courses and next steps. In October 2026 he wrote to his principal himself, asking to run a small pilot with Class 9–12 students and offering to demonstrate it.',
 result:'The platform is live with sign-in, reports and payments. In December 2026 planetAI entered DISHA for Startup India\'s International Events 2027 delegation.',
-learned:'Scoring a person is a measurement problem: every score needs a reason the student can understand.',
-ev:[['dishacareerlab.com','https://dishacareerlab.com']],},
+
+ev:[['dishacareerlab.com','https://dishacareerlab.com']],
+own:[['Wrote to his principal from his own email on 18 October 2026, asking to pilot DISHA with Class 9–12 students','his email to the school']],},
 {id:'assay',title:'Assay: checking AI vendors\' claims',role:'Lead author of the white paper; prepares the audit reports',when:'September 2026 to now',status:'Live, checks each new model release',live:1,skills:['measure','code','write','ethics'],chart:'assay',
 line:'An open tool that tests launch claims such as "40% cheaper" against independent measurements.',
 problem:'AI companies announce new models with headline numbers. Buyers cannot tell whether a number holds for the way they will use the model.',
 part:'For each claim, Assay finds the setting it depends on (model version, reasoning effort, comparison model, pricing unit, benchmark version), checks it against public measurements and gives a verdict on a scale from "Hallmarked" (it held) to "Fool\'s gold" (it did not). He is lead author of the white paper Reading Between the Release Notes (2026).',
 result:'Most claims hold at the exact setting the vendor quoted, and fail when that setting changes. In the September 2026 audit, all four cost savings re-tested at maximum reasoning effort reversed. The paper calls this "hidden marketing": a true number shown without its condition.',
-learned:'A true number can still mislead when the condition behind it is left out.',
-ev:[['White paper on Zenodo','https://doi.org/10.5281/zenodo.23051176'],['Assay public ledger','https://world-of-ai.co.in/assay.html']],},
+
+ev:[['White paper on Zenodo','https://doi.org/10.5281/zenodo.23051176'],['Assay public ledger','https://world-of-ai.co.in/assay.html']],
+own:[['Lead author of the white paper Reading Between the Release Notes (2026)','Zenodo record'],['Named on the public Assay page as the person who prepares the audits','world-of-ai.co.in/assay.html']],
+nums:[['32','dated audit reports, 25 Sep to 25 Dec 2026'],['4 of 4','cost savings that reversed at maximum effort, Sep 2026'],['−22% → +21%','one token claim, vendor\'s setting vs maximum effort']],},
 {id:'hamburg',title:'The Claim and Its Conditions',role:'Lead author, with Pawan Maheshwari',when:'Submitted 18 Dec 2026',status:'Under review',skills:['write','measure','ethics'],
 line:'What legal AI benchmarks certify, and what they leave to human judgment.',
 problem:'Courts, law firms and agencies are adopting AI models based on vendor claims and benchmark rankings they cannot test themselves.',
 part:'Argues that a benchmark result is a conditional statement. Uses the GPT-4 bar exam debate: the same model sits near the 90th percentile or near the 48th, depending on which test-takers it is compared with. Proposes a disclosure checklist for buyers and re-testing tied to each model release.',
 result:'Extended abstract submitted to AI and Law: Frontiers, Foundations and Futures (Max Planck Institute and Bucerius Law School, Hamburg, 30 June to 1 July 2027). Decision pending.',
-learned:'Who you compare against is part of the answer.',
-ev:[],},
+
+ev:[],
+own:[['Named lead author on the submission','submission email, 18 Dec 2026']],},
 {id:'sase',title:'The Architecture of Legitimacy',role:'Co-author',when:'Submitted 1 Nov 2026',status:'Accepted, SASE 2027, Glasgow',live:1,skills:['write','econ'],
 line:'A paper for the mini-conference on illegal markets and their legal frontiers.',
 problem:'Part of the Society for the Advancement of Socio-Economics 2027 conference, mini-conference MC07: Illegal Markets and Their Legal Frontiers.',
 part:'Co-author of the paper with Pawan Maheshwari.',
 result:'Abstract accepted for SASE 2027 in Glasgow (announced 2 December 2026), with a virtual presentation option.',
-learned:'',ev:[],},
+ev:[],
+own:[['Named co-author','SASE acceptance, 2 Dec 2026']],},
 {id:'hack',title:'Land records as public rails',role:'Team member, two-person team with Pawan Maheshwari',when:'December 2026',status:'First summary submitted',skills:['econ','write','ethics'],
 line:'Policy Hackathon 2027 entry on the Government of Assam\'s land records problem statement.',
 problem:'Land ownership records are hard for citizens to trace over time, and opening them up raises privacy and liability questions.',
 part:'Proposes a "Time Machine" service that shows one land parcel\'s history as a single timeline, with access rules built on India\'s data protection law (DPDP Act) and consent safeguards.',
 result:'Two-page executive summary submitted for the first round.',
-learned:'',ev:[],},
+ev:[],},
 ];
 const A=[{order:['assay','disha','hamburg','hack','sase']}];
+const PAP=[
+{t:'Reading Between the Release Notes',v:'Assay white paper, Zenodo',st:'Published 2026',r:'Lead author, with Pawan Maheshwari',
+s:'Sets out Assay\'s method for checking AI vendors\' launch claims. Each claim is tied to the setting it depends on (model version, reasoning effort, comparison model, pricing unit, benchmark version), checked against independent public measurements and given a verdict from "Hallmarked" (it held) to "Fool\'s gold" (it did not). Most claims are true at the setting the vendor quoted but reverse when that setting changes, a pattern the paper calls hidden marketing.',
+l:['doi:10.5281/zenodo.23051176','https://doi.org/10.5281/zenodo.23051176']},
+{t:'The Claim and Its Conditions: What Legal AI Benchmarks Certify, and What They Leave to Judgment',v:'AI and Law: Frontiers, Foundations and Futures. Max Planck Institute and Bucerius Law School, Hamburg, 30 June to 1 July 2027',st:'Extended abstract submitted 18 Dec 2026; decision pending',r:'Lead author, with Pawan Maheshwari',
+s:'A practitioner position paper. It argues that a benchmark score is a conditional statement whose conditions are part of its meaning. Drawing on Assay\'s audits and on the debate over GPT-4\'s bar exam result, where the same performance reads as near the 90th or near the 48th percentile depending on the comparison group, it proposes three things: claims offered to courts and law firms should carry their conditions in a short disclosure checklist; testing should repeat with each model release; and human judgment should be placed where benchmarks are thinnest.'},
+{t:'The Architecture of Legitimacy',v:'SASE 2027 Annual Conference, Glasgow. Mini-conference MC07: Illegal Markets and Their Legal Frontiers',st:'Accepted, announced 2 Dec 2026',r:'Co-author, with Pawan Maheshwari',
+s:''}
+];
 const SW=[
 ['Jul 2025','Selected for the school swimming team through tryouts','School'],
 ['11–13 Jul 2025','CISCE Swimming Competition 2025','CISCE'],
@@ -344,6 +376,7 @@ $('gantt').innerHTML=gantt(G,'competition, performance or submission');
 $('gtr').innerHTML='<p class="small mut" style="margin:0 0 6px">Guitar study, December 2021 to now</p>'+gantt([['Lessons',[[m(2021,12),m(2026,12)]],[m(2022,1)],[]],['Trinity graded pieces',[[m(2025,7),m(2026,12)]],[],[]]],'recorded performance, January 2022');
 $('ladder').innerHTML=SW.map(s=>`<li><time>${s[0]}</time><div>${s[1]}<span class="lvl${s[3]?' top':''}">${s[2]}</span></div></li>`).join('');
 $('acts').innerHTML=ACT.map(a=>{const c=[a[0].length,a[1].length,a[2].length],o=[50,100,150];return `<li><div><div class="pos">${a[0]}</div><div class="org">${a[1]}</div><div class="desc">${a[2]}</div></div><div class="hrs">Grade ${a[3]}<br>${a[4]}</div></li>`}).join('');
+$('paps').innerHTML=PAP.map(x=>`<article class="pap"><h3>${x.t}</h3><div class="meta">${x.v}</div><div class="status">${x.st}</div><div class="small"><b>His role:</b> ${x.r}</div>${x.s?`<p>${x.s}</p>`:''}${x.l?`<p class="small"><a href="${x.l[1]}">${x.l[0]}</a></p>`:''}</article>`).join('');
 $('tl').innerHTML=T.map(t=>`<li${t[2]?' class="next"':''}><time>${t[0]}</time>${t[1]}</li>`).join('');
 const fee=a=>a<=2000?[0,0]:[Math.min(a*0.004,300),Math.min((a-2000)*0.004,300)];
 const rs=n=>'₹'+(n<10?n.toFixed(2):Math.round(n).toLocaleString('en-IN'));
@@ -368,7 +401,9 @@ const card=c=>`<article class="card">
 ${c.chart?charts[c.chart]():''}
 <div>${c.skills.map(s=>`<span class="tag">${S[s]}</span>`).join('')}</div>
 <details${c.id==='disha'||c.id==='assay'?' open':''}><summary>Full case</summary>
+${c.nums?`<div class="nums">${c.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>`:''}
 <dl><dt>Problem</dt><dd>${c.problem}</dd><dt>His part</dt><dd>${c.part}</dd><dt>Result</dt><dd>${c.result}</dd>
+${c.own?`<dt>Shown in records as his</dt><dd><ul class="own">${c.own.map(o=>`<li>${o[0]} <span class="small mut">(${o[1]})</span></li>`).join('')}</ul></dd>`:''}
 ${c.ev.length?`<dt>Evidence</dt><dd>${c.ev.map(e=>`<a href="${e[1]}">${e[0]}</a>`).join(' · ')}</dd>`:''}</dl>
 </details>
 </article>`;
